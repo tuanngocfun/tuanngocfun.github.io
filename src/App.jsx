@@ -10,6 +10,8 @@ import MainApp from "./MainApp";
 import GlobalStyles from "./theme/GlobalStyles";
 import { lightTheme, darkTheme } from "./theme/themes";
 import CustomCursor from "./cursor/CustomCursor";
+import SeasonBackground from "./seasons/SeasonBackground";
+import useSeasonChoice from "./seasons/useSeasonChoice";
 import { AudioProvider } from "./contexts/AudioContext";
 import AudioPlayer from "./components/AudioPlayer";
 
@@ -18,7 +20,9 @@ const queryClient = new QueryClient();
 function App() {
     const darkMode = useDarkMode(true);
 
-    const contextValue = React.useMemo(() => ({ darkMode }), [darkMode]);
+    const [season, setSeason] = useSeasonChoice();
+
+    const contextValue = React.useMemo(() => ({ darkMode, season, setSeason }), [darkMode, season, setSeason]);
 
     return (
         <QueryClientProvider client={queryClient}>
@@ -26,6 +30,7 @@ function App() {
             <ThemeProvider theme={darkMode.value ? darkTheme : lightTheme}>
             <GlobalStyles />
             <div className="App">
+                <SeasonBackground choice={season} dark={darkMode.value} />
                 <CustomCursor />
                 <HashRouter>
                 <AudioProvider>

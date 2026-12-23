@@ -56,13 +56,14 @@ const AudioProvider = ({ children }) => {
           setIsPlaying(true);
         }
       } catch (error) {
-        console.error("Playback failed:", error);
+        // Browsers block autoplay until the visitor interacts: expected.
+        if (error?.name !== "NotAllowedError") console.error("Playback failed:", error);
         setIsPlaying(false);
       }
     };
 
     const togglePlayPause = () => {
-      if (!isPlaying) {
+      if (audioRef.current?.paused) {
         handlePlay();
       } else {
         audioRef.current?.pause();
@@ -89,7 +90,8 @@ const AudioProvider = ({ children }) => {
     const forwardThirty = () => {
       if (audioRef.current) {
         const newTime = audioRef.current.currentTime + 30;
-        if (newTime >= duration) {
+        // duration is NaN until metadata arrives, so this is false then
+        if (newTime >= audioRef.current.duration) {
           // If we skip beyond the end, jump to next track
           nextTrack();
         } else {
@@ -131,6 +133,7 @@ const AudioProvider = ({ children }) => {
 
     return {
       isPlaying,
+      setIsPlaying,
       currentTime,
       duration,
       trackList,
@@ -162,16 +165,7 @@ const AudioProvider = ({ children }) => {
     currentTrackIndex,
   ]);
 
-  // Auto-play when the context first mounts (page load)
-  useEffect(() => {
-    // If there's a valid track, attempt to play it.
-    if (track) {
-      contextValue.togglePlayPause(); // auto-play first song
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // Whenever the "track" changes (e.g., next/prev), auto-play again
+  // Play on first load and whenever the track changes
   useEffect(() => {
     if (track) {
       // We'll directly call "handlePlay" from contextValue

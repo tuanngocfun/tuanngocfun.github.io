@@ -62,9 +62,10 @@ function Education(props) {
                 }}
               >
                 <div className="chrono-icons">
-                  {data.education.map((education) => (education.icon ? (
+                  {data.education.map((education, index) => (education.icon ? (
                     <img
-                      key={education.icon.src}
+                      // eslint-disable-next-line react/no-array-index-key
+                      key={index}
                       src={education.icon.src}
                       alt={education.icon.alt}
                     />

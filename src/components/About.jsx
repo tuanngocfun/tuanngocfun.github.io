@@ -59,7 +59,7 @@ function About({ header }) {
                     {data && (
                         <Fade>
                             <Row>
-                                <Col>
+                                <Col xs={12} md>
                                     <p style={styles.introTextContainer}>
                                         {parseIntro(data.about)}
                                     </p>
@@ -67,7 +67,7 @@ function About({ header }) {
                                         {parseIntro(data.honor)}
                                     </p>
                                 </Col>
-                                <Col style={styles.introImageContainer}>
+                                <Col xs={12} md style={styles.introImageContainer}>
                                     <img
                                         src={data?.imageSource}
                                         alt="profile"

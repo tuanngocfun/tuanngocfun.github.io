@@ -1,4 +1,5 @@
 .App {
+    overflow-x: clip; /* page transitions slide in from off-screen */
     text-align: center;
     align-items: center;
     justify-content: center;

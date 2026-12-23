@@ -63,7 +63,7 @@ const ProjectCard = (props) => {
               key={`${link.href}-${index}`} // Ensure each key is unique
               style={styles.buttonStyle}
               variant={"outline-" + theme.bsSecondaryVariant}
-              onClick={() => window.open(link.href, "_blank")}
+              onClick={() => window.open(link.href, "_blank", "noopener,noreferrer")}
             >
               {link.text}
             </Button>

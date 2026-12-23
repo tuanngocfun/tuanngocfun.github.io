@@ -5,6 +5,7 @@ import { NavLink } from "react-router-dom";
 import styled, { ThemeContext } from "styled-components";
 import endpoints from "../constants/endpoints";
 import ThemeToggler from "./ThemeToggler";
+import SeasonPicker from "../seasons/SeasonPicker";
 
 const styles = {
     logoStyle: {
@@ -29,7 +30,7 @@ const getLinkColor = (theme, path) => {
             return theme.aboutColor;
         case "/education":
             return theme.educationColor;
-        case "/experiences":
+        case "/experience":
             return theme.experiencesColor;
         case "/projects":
             return theme.projectsColor;
@@ -83,7 +84,7 @@ const NavBar = () => {
         >
             <Container>
                 {data?.logo && (
-                    <Navbar.Brand href="/">
+                    <Navbar.Brand as={NavLink} to="/">
                         <img
                             src={data?.logo?.source}
                             className="d-inline-block align-top"
@@ -134,6 +135,7 @@ const NavBar = () => {
                             )
                         )}
                     </Nav>
+                    <SeasonPicker />
                     <ThemeToggler onClick={() => setExpanded(false)} />
                 </Navbar.Collapse>
             </Container>
