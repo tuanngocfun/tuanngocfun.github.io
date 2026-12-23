@@ -1,26 +1,20 @@
 {
-    "education":[
-        {
-            "title": "September 2024 - June 2026 (Expected)",
-            "cardTitle": "M.Sc. Computer Science",
-            "cardSubtitle":"Hochschule Darmstadt University of Applied Sciences / Vietnamese-German University",
-            "cardDetailedText": "PACE-UP Master's Thesis Scholarship; Focus on AI/ML, Computer Vision, Multimodal RAG",
-            "icon" : {
-                "src": "images/education/tcu-symbol.jpg"
-            }
-        },
-        {
-            "title": "September 2019 - November 2024",
-            "cardTitle": "B.Sc. Computer Science",
-            "cardSubtitle":"Frankfurt University of Applied Sciences / Vietnamese-German University",
-            "cardDetailedText": "DAAD Scholarship; DAAD Additional Sur-place Scholarships (2x); Merit Scholarship (2x)",
-            "icon" : {
-                "src": "images/education/tcu-symbol.jpg"
-            }
-        },
-        {
-            "title": "September 2016 - June 2019",
-            "cardSubtitle":"Nguyen Cong Tru High School, Go Vap, HCM"
-        }
-    ]
+  "education": [
+    {
+      "title": "From Sep 2024",
+      "cardTitle": "M.Sc. Computer Science",
+      "cardSubtitle": "Hochschule Darmstadt University of Applied Sciences / Vietnamese-German University",
+      "cardDetailedText": "Computer vision, machine learning and multimodal retrieval"
+    },
+    {
+      "title": "Sep 2019 – Nov 2024",
+      "cardTitle": "B.Sc. Computer Science",
+      "cardSubtitle": "Frankfurt University of Applied Sciences / Vietnamese-German University",
+      "cardDetailedText": "DAAD Scholarship; DAAD Additional Sur-place Scholarships (2x); Merit Scholarship (2x)"
+    },
+    {
+      "title": "Sep 2016 – Jun 2019",
+      "cardSubtitle": "Nguyen Cong Tru High School, Go Vap, HCM"
+    }
+  ]
 }

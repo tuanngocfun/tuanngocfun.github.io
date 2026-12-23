@@ -1,4 +1,4 @@
-import { LOOK, isHoliday } from './config';
+import { LOOK, isHoliday } from './config.js';
 
 const COL = 6; // width of one snowbank column in px
 const MAX_LITTER = 220;
@@ -80,15 +80,20 @@ export function createScene(canvas, { season, dark, reduced }) {
 
     function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const widthChanged = window.innerWidth !== w;
-        w = window.innerWidth;
-        h = window.innerHeight;
+        const widthChanged = canvas.clientWidth !== w;
+        w = canvas.clientWidth;
+        h = canvas.clientHeight;
         canvas.width = w * dpr;
         canvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         // Mobile browsers resize when the URL bar hides: keep the bank then.
         if (widthChanged) {
             bank = makeBank(w);
+            // Keep the foreground low enough to leave the boat visible.
+            for (let i = 0; i < bank.height.length; i++) {
+                bank.height[i] *= 0.19;
+                bank.cap[i] *= 0.19;
+            }
             litter = [];
             const count = Math.min(look.max, Math.round((w * h) / look.area));
             bits = Array.from({ length: count }, () => spawn(true));
@@ -105,7 +110,7 @@ export function createScene(canvas, { season, dark, reduced }) {
     }
 
     function drawPine(x, size) {
-        const ground = h - heightAt(bank, x) + 6;
+        const ground = h - heightAt(bank, x) + 2;
         ctx.fillStyle = theme === 'dark' ? '#16382f' : '#2f6b55';
         for (let tier = 0; tier < 3; tier += 1) {
             const half = size * (0.42 - tier * 0.09);
@@ -198,8 +203,8 @@ export function createScene(canvas, { season, dark, reduced }) {
         const [back, front] = look[theme].bank;
         drawBank(back, 9, 4);
         if (season === 'winter') {
-            drawPine(Math.max(56, w * 0.06), 140);
-            drawPine(Math.max(118, w * 0.06 + 76), 90);
+            drawPine(w - 34, 50);
+            drawPine(w - 65, 32);
         }
         drawBank(front, 0, 0);
         if (season === 'summer') drawGrass();
@@ -211,6 +216,7 @@ export function createScene(canvas, { season, dark, reduced }) {
     }
 
     function loop(now) {
+        if (last && now - last < 32) { frame = requestAnimationFrame(loop); return; }
         const dt = Math.min(0.05, (now - (last || now)) / 1000); // no jump after a hidden tab
         last = now;
         draw(dt);
@@ -222,7 +228,8 @@ export function createScene(canvas, { season, dark, reduced }) {
         if (reduced) draw(0);
     };
     resize();
-    window.addEventListener('resize', onResize);
+    const observer = new ResizeObserver(onResize);
+    observer.observe(canvas);
     if (reduced) draw(0);
     else frame = requestAnimationFrame(loop);
 
@@ -234,7 +241,7 @@ export function createScene(canvas, { season, dark, reduced }) {
         },
         destroy() {
             cancelAnimationFrame(frame);
-            window.removeEventListener('resize', onResize);
+            observer.disconnect();
         },
     };
 }
