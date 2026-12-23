@@ -1,15 +1,9 @@
 {
-  "short_name": "Ngoc Nguyen",
-  "name": "Ngoc Nguyen - Portfolio",
-  "icons": [
-    {
-      "src": "images/logo.png",
-      "type": "image/png",
-      "sizes": "425x225"
-    }
-  ],
+  "short_name": "Nguyen Tuan Ngoc",
+  "name": "Nguyen Tuan Ngoc | AI/ML Engineer",
+  "icons": [{ "src": "portrait.webp", "type": "image/webp", "sizes": "256x256" }],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#faf9f5",
+  "background_color": "#faf9f5"
 }

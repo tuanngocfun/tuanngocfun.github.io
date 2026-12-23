@@ -1,16 +1,10 @@
 {
-    "social": [
-        {
-            "network" : "linkedin",
-            "href": "https://www.linkedin.com/in/ngoc-nguyen-tuan-7663841b3/"
-        },
-        {
-            "network" : "github",
-            "href": "https://github.com/tuanngocfun"
-        },
-        {
-            "network" : "email",
-            "href": "mailto:21024003@student.vgu.edu.vn"
-        }
-    ]
+  "social": [
+    { "network": "email", "label": "Email", "href": "mailto:21024003@student.vgu.edu.vn" },
+    { "network": "linkedin", "label": "LinkedIn", "href": "https://www.linkedin.com/in/ngoc-nguyen-tuan-7663841b3/" },
+    { "network": "github", "label": "GitHub", "href": "https://github.com/tuanngocfun" },
+    { "network": "x", "label": "X", "href": "https://x.com/tuanngoc040301" },
+    { "network": "scholar", "label": "Google Scholar", "href": "https://scholar.google.com/citations?user=NUmMrucAAAAJ&hl=en" },
+    { "network": "orcid", "label": "ORCID", "href": "https://orcid.org/0009-0002-8306-6269" }
+  ]
 }
