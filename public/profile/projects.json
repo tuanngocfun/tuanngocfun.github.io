@@ -3,7 +3,7 @@
     {
       "image": "images/projects/human-animation-detection.png",
       "title": "Human Detection in Animated Movies",
-      "bodyText": "- Built a YOLOv8 computer-vision pipeline for animated human detection\n- Improved detection performance by **6% over baseline**\n- Thesis experiments reached **76.1% mAP@50** after preprocessing/augmentation\n- Cross-domain tests up to **89.3% mAP@50**\n- Tech: Python, PyTorch, YOLOv8, TensorFlow, scikit-learn, Streamlit, Real-ESRGAN, hash/cosine duplicate filtering, model-assisted labeling, transfer learning",
+      "bodyText": "- Trained a YOLOv8 detector to spot people in animated films. It reached 76.1% mAP@50 after preprocessing and augmentation.\n- Improved detection performance by **6% over baseline**\n- Thesis experiments reached **76.1% mAP@50** after preprocessing/augmentation\n- Cross-domain tests up to **89.3% mAP@50**\n- Tech: Python, PyTorch, YOLOv8, TensorFlow, scikit-learn, Streamlit, Real-ESRGAN, hash/cosine duplicate filtering, model-assisted labeling, transfer learning",
       "links": [
         {
           "text": "Report",
@@ -26,9 +26,8 @@
       ]
     },
     {
-      "image": "images/projects/green-travel.png",
-      "title": "Green Travel Mobile App - AI, Backend, and Blockchain Prototype",
-      "bodyText": "- Built mobility workflows for trip uploads, maps, rewards, analytics, emissions tracking, and AI-assisted transportation-mode detection\n- Deployed a sensor-classification API with **97.83% accuracy** on collected test data and **93.48% accuracy** on Kaggle test data using NN/CNN variants\n- Tech: React Native, TypeScript, Firebase Cloud Functions, Firestore, PostgreSQL/Cloud SQL, FastAPI, Docker, REST APIs, Polygon Amoy, Solidity/Hardhat, wallet/reward contracts",
+      "title": "Green Travel",
+      "bodyText": "- Built a mobile app that identifies how people travel from sensor data, tracks emissions and rewards greener journeys.\n- Deployed a sensor-classification API with **97.83% accuracy** on collected test data and **93.48% accuracy** on Kaggle test data using NN/CNN variants\n- Tech: React Native, TypeScript, Firebase Cloud Functions, Firestore, PostgreSQL/Cloud SQL, FastAPI, Docker, REST APIs, Polygon Amoy, Solidity/Hardhat, wallet/reward contracts",
       "links": [],
       "tags": [
         "React Native",
@@ -40,12 +39,13 @@
         "Solidity",
         "AI",
         "Blockchain"
-      ]
+      ],
+      "illustration": "route"
     },
     {
-      "image": "images/projects/portfolio.png",
+      "image": "images/projects/portfolio-preview.webp",
       "title": "Portfolio Website",
-      "bodyText": "- Built this portfolio with React and static HTML, with seasonal illustrations, dark mode and editable profile data.",
+      "bodyText": "- Built this site with React and static HTML, with a seasonal landscape, dark mode and editable profile data.",
       "links": [
         {
           "text": "GitHub",
@@ -63,7 +63,6 @@
       ]
     },
     {
-      "image": "images/projects/web-vuln-defense.png",
       "title": "Web Vulnerability Defense - Pentesting Mini E-Business",
       "bodyText": "- Pentesting a mini E-business project with MVC architecture\n- Built with PHP, Docker, and MySQL\n- Implemented security testing for web vulnerabilities\n- Dockerized deployment with automated migration scripts",
       "links": [
@@ -79,10 +78,10 @@
         "Security",
         "Pentesting",
         "MVC"
-      ]
+      ],
+      "illustration": "security"
     },
     {
-      "image": "images/projects/dna-storage.png",
       "title": "DNA Storage - Locally Balanced Constraints",
       "bodyText": "- Implementation and verification suite for locally balanced binary string constraints based on Ge22 paper\n- Validated Sections IV & V through automated testing, graph algorithms, and mathematical recurrence verification\n- Implemented Algorithm 1 graph-based optimal rate search and Theorem 2 recurrence verification\n- Computed Shannon capacity using spectral radius\n- Interactive React-based visualization demos",
       "links": [
@@ -98,7 +97,8 @@
         "Graph Algorithms",
         "Coding Theory",
         "React"
-      ]
+      ],
+      "illustration": "dna"
     },
     {
       "image": "images/projects/app-selling-code.png",
@@ -125,7 +125,6 @@
       ]
     },
     {
-      "image": "images/projects/food-supply-chain.png",
       "title": "Food Supply Chain - Blockchain",
       "bodyText": "- Built web app using TypeScript and GO\n- Modified open-source Hyperledger Fabric code to establish network in GO\n- Used 3 organizations: Manufacturer, Distributor and Retailer\n- Built smart contracts and ledger to store data in CouchDB\n- Built REST API for different organizers\n- Automated network building, chaincode installation with bash scripts",
       "links": [
@@ -141,7 +140,8 @@
         "Bash Script",
         "CouchDB",
         "Blockchain"
-      ]
+      ],
+      "illustration": "supply"
     },
     {
       "image": "images/projects/cpu-scheduling-algo.gif",
