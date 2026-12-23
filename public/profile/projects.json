@@ -3,7 +3,7 @@
     {
       "image": "images/projects/human-animation-detection.png",
       "title": "Human Detection in Animated Movies",
-      "bodyText": "- Built a YOLOv8 computer-vision pipeline for animated human detection\n- Improved portfolio-reported performance by **+6% vs baseline**\n- Thesis experiments reached **76.1% mAP@50** after preprocessing/augmentation\n- Cross-domain tests up to **89.3% mAP@50**\n- Tech: Python, PyTorch, YOLOv8, TensorFlow, scikit-learn, Streamlit, Real-ESRGAN, hash/cosine duplicate filtering, model-assisted labeling, transfer learning",
+      "bodyText": "- Built a YOLOv8 computer-vision pipeline for animated human detection\n- Improved detection performance by **6% over baseline**\n- Thesis experiments reached **76.1% mAP@50** after preprocessing/augmentation\n- Cross-domain tests up to **89.3% mAP@50**\n- Tech: Python, PyTorch, YOLOv8, TensorFlow, scikit-learn, Streamlit, Real-ESRGAN, hash/cosine duplicate filtering, model-assisted labeling, transfer learning",
       "links": [
         {
           "text": "Report",
@@ -14,30 +14,53 @@
           "href": "https://drive.google.com/file/d/11jKXQ967PMFYEzGckFY2jSM2SjV88Tl3/view?usp=sharing"
         }
       ],
-      "tags": ["PyTorch", "Python", "YOLOv8", "TensorFlow", "scikit-learn", "Streamlit", "Real-ESRGAN", "Computer Vision"]
+      "tags": [
+        "PyTorch",
+        "Python",
+        "YOLOv8",
+        "TensorFlow",
+        "scikit-learn",
+        "Streamlit",
+        "Real-ESRGAN",
+        "Computer Vision"
+      ]
     },
     {
       "image": "images/projects/green-travel.png",
       "title": "Green Travel Mobile App - AI, Backend, and Blockchain Prototype",
       "bodyText": "- Built mobility workflows for trip uploads, maps, rewards, analytics, emissions tracking, and AI-assisted transportation-mode detection\n- Deployed a sensor-classification API with **97.83% accuracy** on collected test data and **93.48% accuracy** on Kaggle test data using NN/CNN variants\n- Tech: React Native, TypeScript, Firebase Cloud Functions, Firestore, PostgreSQL/Cloud SQL, FastAPI, Docker, REST APIs, Polygon Amoy, Solidity/Hardhat, wallet/reward contracts",
       "links": [],
-      "tags": ["React Native", "TypeScript", "FastAPI", "Docker", "PostgreSQL", "Firebase", "Solidity", "AI", "Blockchain"]
+      "tags": [
+        "React Native",
+        "TypeScript",
+        "FastAPI",
+        "Docker",
+        "PostgreSQL",
+        "Firebase",
+        "Solidity",
+        "AI",
+        "Blockchain"
+      ]
     },
     {
       "image": "images/projects/portfolio.png",
       "title": "Portfolio Website",
-      "bodyText": "- Developer Portfolio Website made in React\n- Fully customisable and dynamic, easily change data and images\n- Dark Mode Support",
+      "bodyText": "- Built this portfolio with React and static HTML, with seasonal illustrations, dark mode and editable profile data.",
       "links": [
         {
           "text": "GitHub",
-          "href": "https://github.com/tuanngocfun/portfolio"
+          "href": "https://github.com/tuanngocfun/tuanngocfun.github.io"
         },
         {
           "text": "Live",
           "href": "https://tuanngocfun.github.io/"
         }
       ],
-      "tags": ["React", "Portfolio", "JavaScript"]
+      "tags": [
+        "React",
+        "Portfolio",
+        "JavaScript"
+      ]
     },
     {
       "image": "images/projects/web-vuln-defense.png",
@@ -49,7 +72,14 @@
           "href": "https://github.com/tuanngocfun/web-vuln-defense"
         }
       ],
-      "tags": ["PHP", "Docker", "MySQL", "Security", "Pentesting", "MVC"]
+      "tags": [
+        "PHP",
+        "Docker",
+        "MySQL",
+        "Security",
+        "Pentesting",
+        "MVC"
+      ]
     },
     {
       "image": "images/projects/dna-storage.png",
@@ -61,7 +91,14 @@
           "href": "https://github.com/tuanngocfun/DNA_storage_locally_balance"
         }
       ],
-      "tags": ["Python", "NumPy", "SymPy", "Graph Algorithms", "Coding Theory", "React"]
+      "tags": [
+        "Python",
+        "NumPy",
+        "SymPy",
+        "Graph Algorithms",
+        "Coding Theory",
+        "React"
+      ]
     },
     {
       "image": "images/projects/app-selling-code.png",
@@ -77,7 +114,15 @@
           "href": "https://risen-gaming.onrender.com/"
         }
       ],
-      "tags": ["JavaScript", "React", "NodeJS", "PostgreSQL", "Docker", "MongoDB", "SSO"]
+      "tags": [
+        "JavaScript",
+        "React",
+        "NodeJS",
+        "PostgreSQL",
+        "Docker",
+        "MongoDB",
+        "SSO"
+      ]
     },
     {
       "image": "images/projects/food-supply-chain.png",
@@ -85,11 +130,18 @@
       "bodyText": "- Built web app using TypeScript and GO\n- Modified open-source Hyperledger Fabric code to establish network in GO\n- Used 3 organizations: Manufacturer, Distributor and Retailer\n- Built smart contracts and ledger to store data in CouchDB\n- Built REST API for different organizers\n- Automated network building, chaincode installation with bash scripts",
       "links": [
         {
-          "text": "GitHub",
+          "text": "GitLab",
           "href": "https://gitlab.com/tuanngocfun/blockchain-food-supply-chain"
         }
       ],
-      "tags": ["TypeScript", "NodeJS", "GO", "Bash Script", "CouchDB", "Blockchain"]
+      "tags": [
+        "TypeScript",
+        "NodeJS",
+        "GO",
+        "Bash Script",
+        "CouchDB",
+        "Blockchain"
+      ]
     },
     {
       "image": "images/projects/cpu-scheduling-algo.gif",
@@ -101,7 +153,13 @@
           "href": "https://github.com/tuanngocfun/CPU-Scheduling-Algo"
         }
       ],
-      "tags": ["Java", "Swing", "Unit Test", "Gantt Chart", "Maven"]
+      "tags": [
+        "Java",
+        "Swing",
+        "Unit Test",
+        "Gantt Chart",
+        "Maven"
+      ]
     },
     {
       "image": "images/projects/kenken.png",
@@ -117,7 +175,13 @@
           "href": "https://drive.google.com/file/d/1EcsN4CnLS4F3t5eLFpbOkLNMvn31Fz6Y/view?usp=sharing"
         }
       ],
-      "tags": ["Java", "Kotlin", "XML", "Android Studio", "Gradle"]
+      "tags": [
+        "Java",
+        "Kotlin",
+        "XML",
+        "Android Studio",
+        "Gradle"
+      ]
     }
   ]
 }
