@@ -137,7 +137,7 @@ select { background:var(--paper); border:1px solid var(--line); padding:.65rem; 
   .identity { display:flex; justify-content:space-between; align-items:center; gap:.4rem; padding:.6rem 0 }
   .profile { display:flex; align-items:center; text-align:left; gap:.75rem; font-size:1.15rem }
   .profile img { width:42px; height:42px; border-width:2px }
-  .profile small,#toggle .lucide-x,.open #toggle .lucide-menu,.js header:not(.open) :is(#links,.tools) { display:none }
+  .profile small,#toggle .lucide-x,.open #toggle .lucide-menu,.js header:not(.open) #links,.js header:not(.open) .tools { display:none }
   .js #toggle,.open #toggle .lucide-x { display:flex }
   #links { display:grid; grid-template-columns:1fr 1fr; gap:.75rem }
   #links a { padding-inline:.5rem; gap:.6rem }
@@ -179,10 +179,12 @@ select { background:var(--paper); border:1px solid var(--line); padding:.65rem; 
   .contact a .lucide-arrow-up-right { display:none }
 }
 @media(max-width:21rem) {
-  nav,.contact>div { grid-template-columns:1fr }
   .intro h1 { font-size:10cqw }
   .profile { font-size:1rem; gap:.4rem }
   .actions a { width:100% }
+}
+@media(max-width:19rem) {
+  nav,.contact>div { grid-template-columns:1fr }
 }
 @media (horizontal-viewport-segments:2) {
   :root { --rail:env(viewport-segment-right 0 0); --gap:1.3rem; scroll-padding-top:0 }
@@ -191,6 +193,11 @@ select { background:var(--paper); border:1px solid var(--line); padding:.65rem; 
   .js header:not(.open) #links,nav,.contact>div { display:block }
   .js header:not(.open) .tools { display:flex }
   main { margin-left:env(viewport-segment-left 1 0) }
+  dialog { right:calc(100vw - var(--rail)); width:min(23rem, var(--rail) - 1.5rem) }
+}
+@media (vertical-viewport-segments:2) {
+  dialog { bottom:calc(100vh - env(viewport-segment-bottom 0 0)); max-height:calc(env(viewport-segment-height 0 0) - 1rem) }
+  .js header.open { max-height:env(viewport-segment-height 0 0) }
 }
 @media(prefers-reduced-motion:reduce) { :root { scroll-behavior:auto } }
 @media print {

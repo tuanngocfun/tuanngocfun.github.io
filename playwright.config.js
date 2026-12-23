@@ -11,7 +11,7 @@ export default defineConfig({
   },
   projects: [
     { name:'chromium', use:{ browserName:'chromium' } },
-    { name:'firefox', use:{ browserName:'firefox' } },
-    { name:'webkit', use:{ browserName:'webkit', launchOptions:{ executablePath:process.env.WEBKIT_BIN } } }
+    { name:'firefox', testIgnore:'**/chromium.spec.js', use:{ browserName:'firefox' } },
+    { name:'webkit', testIgnore:'**/chromium.spec.js', use:{ browserName:'webkit', launchOptions:{ executablePath:process.env.WEBKIT_BIN } } }
   ]
 })
