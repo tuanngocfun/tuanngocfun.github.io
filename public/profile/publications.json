@@ -1,0 +1,22 @@
+{
+  "author": "Ngoc Tuan Nguyen",
+  "collaboration": "I worked with Dr. Cuong Tuan Nguyen on both papers, exploring how machines read historical Vietnamese documents and handwritten mathematics.",
+  "papers": [
+    {
+      "title": "Automated Character-Level Annotation for Historical Nom Documents via an Iterative Self-updating Radical-Based Recognizer",
+      "authors": ["Cuong Tuan Nguyen", "Khoa Nguyen Tran", "Ngoc Tuan Nguyen", "Hung Tuan Nguyen", "Nam Tuan Ly", "Masaki Nakagawa"],
+      "venue": "ICDAR 2026",
+      "pages": "469–485",
+      "doi": "10.1007/978-3-032-36039-7_28",
+      "art": "nom"
+    },
+    {
+      "title": "Link Prediction Graph Neural Networks for Structure Recognition of Handwritten Mathematical Expressions",
+      "authors": ["Cuong Tuan Nguyen", "Ngoc Tuan Nguyen", "Triet Hoang Minh Dao", "Huy Minh Nhat Nguyen", "Huy Truong Dinh"],
+      "venue": "ICDAR 2025 Workshops",
+      "pages": "279–291",
+      "doi": "10.1007/978-3-032-09368-4_17",
+      "art": "math"
+    }
+  ]
+}
