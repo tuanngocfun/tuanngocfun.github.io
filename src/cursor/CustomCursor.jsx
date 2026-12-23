@@ -1,61 +1,52 @@
-import React, { useState, useEffect } from "react";
-import styled from "styled-components";
+import React, { useEffect, useRef } from "react";
 
-const Cursor = styled.div`
-    pointer-events: none;
-    position: fixed;
-    left: ${({ position }) => position.x - 10}px;
-    top: ${({ position }) => position.y - 10}px;
-    display: ${({ hidden }) => (hidden ? "none" : "block")};
-    z-index: 9999;
-    width: 20px;
-    height: 20px;
-    border: ${({ isClicked }) =>
-        isClicked ? "8px solid gray" : "1px solid white"};
-    border-radius: 50%;
-    transform: translate(-50%, -50%)
-        scale(${({ isClicked }) => (isClicked ? 3 : 1)});
-    opacity: ${({ isClicked }) => (isClicked ? 0 : 1)};
-    transition: transform 500ms ease-out, opacity 500ms ease-out;
-    background-color: transparent;
-`;
+// The ring is moved by writing to the DOM directly: no React re-render
+// and no new CSS class for every mouse move.
+const base = {
+    pointerEvents: "none",
+    position: "fixed",
+    left: 0,
+    top: 0,
+    zIndex: 9999,
+    width: 20,
+    height: 20,
+    marginLeft: -10,
+    marginTop: -10,
+    borderRadius: "50%",
+    border: "1px solid white",
+    mixBlendMode: "difference", // visible on light and dark backgrounds
+    visibility: "hidden",
+};
 
 const CustomCursor = () => {
-    const [position, setPosition] = useState({ x: 0, y: 0 });
-    const [hidden, setHidden] = useState(false);
-    const [isClicked, setIsClicked] = useState(false);
-
-    const updatePosition = (x, y) => {
-        requestAnimationFrame(() => {
-            setPosition({ x, y });
-        });
-    };
+    const ref = useRef(null);
 
     useEffect(() => {
-        const handleMouseMove = (event) => {
-            updatePosition(event.clientX, event.clientY);
+        const ring = ref.current;
+        const move = (e) => {
+            ring.style.visibility = "visible";
+            // "translate" (not transform) so the click scale grows around the pointer
+            ring.style.translate = `${e.clientX}px ${e.clientY}px`;
         };
-        const handleMouseEnter = () => setHidden(false);
-        const handleMouseLeave = () => setHidden(true);
-        const handleClick = () => {
-            setIsClicked(true);
-            setTimeout(() => setIsClicked(false), 500);
+        const hide = () => { ring.style.visibility = "hidden"; };
+        const click = () => {
+            ring.animate?.(
+                [{ scale: "1", opacity: 1 }, { scale: "3", opacity: 0 }],
+                { duration: 500, easing: "ease-out" }
+            );
         };
 
-        window.addEventListener("mousemove", handleMouseMove);
-        window.addEventListener("mouseenter", handleMouseEnter);
-        window.addEventListener("mouseleave", handleMouseLeave);
-        window.addEventListener("click", handleClick);
-
+        window.addEventListener("mousemove", move);
+        window.addEventListener("click", click);
+        document.documentElement.addEventListener("mouseleave", hide);
         return () => {
-            window.removeEventListener("mousemove", handleMouseMove);
-            window.removeEventListener("mouseenter", handleMouseEnter);
-            window.removeEventListener("mouseleave", handleMouseLeave);
-            window.removeEventListener("click", handleClick);
+            window.removeEventListener("mousemove", move);
+            window.removeEventListener("click", click);
+            document.documentElement.removeEventListener("mouseleave", hide);
         };
     }, []);
 
-    return <Cursor position={position} hidden={hidden} isClicked={isClicked} />;
+    return <div ref={ref} style={base} data-testid="cursor" />;
 };
 
 export default CustomCursor;

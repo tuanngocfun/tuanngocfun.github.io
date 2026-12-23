@@ -57,12 +57,12 @@ function MainApp() {
             <NavBarWithRouter />
             <main className="main">
                 <Switch>
-                    <RenderRoute exact path="/" Component={Home} />
-                    <RenderRoute path="/about" Component={About} header="About" />
-                    <RenderRoute path="/skills" Component={Skills} header="Skills" />
-                    <RenderRoute path="/education" Component={Education} header="Education" />
-                    <RenderRoute path="/experience" Component={Experience} header="Experience" />
-                    <RenderRoute path="/projects" Component={Projects} header="Projects" />
+                    <RenderRoute exact path="/" pageKey="home" Component={Home} />
+                    <RenderRoute path="/about" pageKey="about" Component={About} header="About" />
+                    <RenderRoute path="/skills" pageKey="skills" Component={Skills} header="Skills" />
+                    <RenderRoute path="/education" pageKey="education" Component={Education} header="Education" />
+                    <RenderRoute path="/experience" pageKey="experience" Component={Experience} header="Experience" />
+                    <RenderRoute path="/projects" pageKey="projects" Component={Projects} header="Projects" />
                     {/* Add more routes as needed */}
                 </Switch>
             </main>

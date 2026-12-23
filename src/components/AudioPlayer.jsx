@@ -15,6 +15,7 @@ import { AudioContext } from "../contexts/AudioContext";
 const AudioPlayer = ({ chapters, timeJump }) => {
   const {
     isPlaying,
+    setIsPlaying,
     currentTime,
     duration,
     track,
@@ -52,6 +53,9 @@ const AudioPlayer = ({ chapters, timeJump }) => {
         ref={audioRef}
         preload="metadata"
         onTimeUpdate={updateTime}
+        onLoadedMetadata={updateTime}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
         onEnded={nextTrack}
       >
         <track kind="captions" />
