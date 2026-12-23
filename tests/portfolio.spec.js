@@ -52,6 +52,9 @@ test('phone menu, old URLs, persisted preferences and on-demand music', async ({
   await page.locator('#prev').click()
   expect(await page.locator('#track').inputValue()).toBe(first)
   expect(media).toEqual([])
+  await page.locator('#play').click()
+  await expect.poll(() => media.length).toBeGreaterThan(0)
+  await expect(page.locator('audio')).toBeVisible()
 })
 
 test('content and navigation work without JavaScript', async ({browser}) => {

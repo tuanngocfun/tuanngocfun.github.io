@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import {
   Route, ShieldCheck, Dna, Boxes, ArrowUpRight, ArrowUp, Menu, X, Mail, BookOpen, BriefcaseBusiness, UserRound,
   FolderOpen, GraduationCap, Layers, FileText, Sun, Moon, Music2, Leaf, ChevronDown,
-  SkipForward, SkipBack
+  SkipForward, SkipBack, Play
 } from 'lucide-react'
 import { CHOICES } from './seasons/config.js'
 
@@ -75,7 +75,8 @@ function Settings() {
     <dialog id="player" aria-label="Music player">
       <form method="dialog"><h2>Music</h2><button aria-label="Close"><X/></button></form>
       <label>Track<select id="track">{tracks.map(t => <option key={t} value={'audio/' + t}>{t.slice(0,-4)}</option>)}</select></label>
-      <audio controls preload="none" aria-label="Playback"/>
+      <button id="play"><Play/>Play track</button>
+      <audio hidden controls preload="none" aria-label="Playback"/>
       <div className="controls"><button id="prev"><SkipBack/>Previous</button><button id="next">Next<SkipForward/></button></div>
       <small role="status"></small>
     </dialog>

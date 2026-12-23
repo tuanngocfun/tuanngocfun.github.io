@@ -56,9 +56,18 @@ followScroll()
 const track = select('#track')
 const audio = select('audio')
 function changeTrack(play) {
-  audio.src = track.value
+  // WebKit can request a source even with preload="none".
+  if (!play) {
+    audio.removeAttribute('src')
+    audio.load()
+  }
+  select('#play').hidden = play
+  audio.hidden = !play
   select('[role=status]').textContent = ''
-  if (play) audio.play().catch(() => {
+  if (!play) return
+  audio.src = track.value
+  audio.play().catch(error => {
+    if (error.name === 'AbortError') return
     select('[role=status]').textContent = 'Playback unavailable. Try another track.'
   })
 }
@@ -66,6 +75,7 @@ function step(delta) {
   track.selectedIndex = (track.selectedIndex + delta + track.length) % track.length
   changeTrack(!audio.paused || audio.ended)
 }
+select('#play').onclick = () => changeTrack(true)
 track.onchange = () => changeTrack(!audio.paused)
 select('#prev').onclick = () => step(-1)
 select('#next').onclick = audio.onended = () => step(1)
@@ -75,11 +85,16 @@ for (const button of document.querySelectorAll('[data-dialog]')) {
   const dialog = document.getElementById(button.dataset.dialog)
   button.onclick = () => {
     menu(false)
-    if (dialog.id === 'player' && !audio.src) changeTrack(false)
     dialog.showModal()
   }
+  dialog.onclose = () => {
+    if (toggle.offsetWidth) toggle.focus()
+  }
   dialog.onclick = event => {
-    if (event.target === dialog && !dialog.matches(':hover')) dialog.close()
+    if (event.target !== dialog) return
+    const rect = dialog.getBoundingClientRect()
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close()
   }
 }
 
