@@ -61,8 +61,8 @@ nav,.contact { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.
 .contact a:is(:hover,:focus-visible) .lucide-arrow-up-right { opacity:1 }
 .tools { display:none; justify-content:space-evenly; margin-top:auto; padding-top:.55rem; border-top:1px solid var(--line) }
 .js .tools { display:flex }
-#toggle,[data-theme=dark] .lucide-moon,[data-theme=light] .lucide-sun { display:none }
-@media(min-width:60.01rem) and (max-height:890px) {
+.tools span,#toggle,[data-theme=dark] .lucide-moon,[data-theme=light] .lucide-sun { display:none }
+@media(min-width:60.01rem) and (max-height:940px) {
   header { padding:1rem 1rem .5rem }
   .profile img { width:80px; height:80px }
   .profile { gap:.6rem }
@@ -129,6 +129,7 @@ dialog::backdrop { background:#0a1a2180 }
 dialog h2 { font-size:1.5rem }
 dialog label { display:block; margin-top:1rem; font-weight:600 }
 select,audio { display:block; width:100%; margin:.5rem 0 1rem }
+select:disabled { opacity:.6; cursor:default }
 select { background:var(--paper); border:1px solid var(--line); padding:.65rem; border-radius:.45rem }
 .controls button { padding:0 .5rem }
 
@@ -136,7 +137,11 @@ select { background:var(--paper); border:1px solid var(--line); padding:.65rem; 
   :root { --gap:clamp(1.15rem,5.25vw,3.25rem); scroll-padding-top:calc(4.5rem + env(safe-area-inset-top)) }
   body { padding-inline:env(safe-area-inset-left) env(safe-area-inset-right) }
   header { position:relative; width:100%; padding:env(safe-area-inset-top) var(--gap) 0; border:0; border-bottom:1px solid var(--line); max-height:90vh; max-height:90dvh }
-  .js header { position:sticky; top:0 }
+  /* Expanding the menu must not reflow the section being read. */
+  .js header { position:fixed; inset:0 env(safe-area-inset-right) auto env(safe-area-inset-left); width:auto }
+  .js main { padding-top:calc(4rem + env(safe-area-inset-top)) }
+  .js header.open #links { overflow-y:auto; overscroll-behavior:contain }
+  .js header.open .tools,.js header.open .identity { flex:none }
   .identity { display:flex; justify-content:space-between; align-items:center; gap:.4rem; padding:.6rem 0 }
   .profile { display:flex; align-items:center; text-align:left; gap:.75rem; font-size:1.15rem }
   .profile img { width:42px; height:42px; border-width:2px }
@@ -147,6 +152,8 @@ select { background:var(--paper); border:1px solid var(--line); padding:.65rem; 
   .contact a .lucide-arrow-up-right { display:none }
   .contact .eyebrow { margin-left:.5rem }
   nav,.contact { padding-top:.5rem; margin-top:0 }
+  .tools button[data-dialog="seasons"] { padding-inline:.5rem; font-size:.9rem; font-weight:600 }
+  .tools span { display:inline }
   .tools { padding-bottom:max(.55rem,env(safe-area-inset-bottom)) }
   main { margin:0 }
   h1 { font-size:5.5vw }
@@ -192,6 +199,7 @@ select { background:var(--paper); border:1px solid var(--line); padding:.65rem; 
 }
 @media(max-width:19rem) {
   nav,.contact>div { grid-template-columns:1fr }
+  .tools span { display:none }
 }
 @media (horizontal-viewport-segments:2) {
   :root { --rail:env(viewport-segment-right 0 0); --gap:1.3rem; scroll-padding-top:0 }
@@ -200,6 +208,7 @@ select { background:var(--paper); border:1px solid var(--line); padding:.65rem; 
   .js header:not(.open) #links,nav,.contact>div { display:block }
   .js header:not(.open) .tools { display:flex }
   main { margin-left:env(viewport-segment-left 1 0) }
+  .js main { padding-top:0 }
   dialog { right:calc(100vw - var(--rail)); width:min(23rem, var(--rail) - 1.5rem) }
 }
 @media (vertical-viewport-segments:2) {
