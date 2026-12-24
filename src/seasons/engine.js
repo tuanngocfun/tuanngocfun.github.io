@@ -5,6 +5,24 @@ const MAX_LITTER = 220;
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
+const RADIUS = 140;
+const PUSH = 0.8;
+const MAX_GUST = 110; // CSS pixels per second
+const FADE = 3; // about 95% of extra speed is gone after one second
+
+// Move only flakes near the pointer. A soft edge avoids a visible ring.
+export function nudgeSnow(flake, x, y, dx, dy) {
+    const distance2 = (flake.x - x) ** 2 + (flake.y - y) ** 2;
+    if (distance2 >= RADIUS ** 2) return;
+    const depth = (flake.r / LOOK.winter.size[1]) ** 2;
+    const strength = PUSH * depth * (1 - distance2 / RADIUS ** 2) ** 2;
+    const vx = flake.vx + dx * strength;
+    const vy = flake.vy + dy * strength * 0.3;
+    const scale = MAX_GUST / Math.max(MAX_GUST, Math.hypot(vx, vy));
+    flake.vx = vx * scale;
+    flake.vy = Math.max(-0.75 * flake.v, Math.min(MAX_GUST * 0.3, vy * scale));
+}
+
 // The bank is a height map: one number per column.
 export function makeBank(width) {
     const n = Math.ceil(width / COL) + 1;
@@ -67,11 +85,28 @@ export function createScene(canvas, { season, dark, reduced }) {
     let last = 0;
     let time = 0;
 
+    const interactive = season === 'winter' && !reduced;
+    let previous = null;
+    let latest = null;
+
+    function resetPointer() {
+        previous = latest = null;
+    }
+
+    function onPointer(event) {
+        if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+        if (event.buttons) return resetPointer();
+        const point = { x: event.offsetX, y: event.offsetY, t: event.timeStamp, id: event.pointerId };
+        if (!latest || latest.id !== point.id || point.t - latest.t > 100) previous = point;
+        latest = point;
+    }
+
     const spawn = (anywhere) => ({
         x: rand(0, w),
         y: anywhere || season === 'summer' ? rand(0, h) : rand(-h * 0.15, -10),
         r: rand(...look.size),
         v: rand(...look.speed),
+        vx: 0, vy: 0,
         phase: rand(0, 6.28),
         rot: rand(0, 6.28),
         spin: rand(-1.4, 1.4),
@@ -79,6 +114,7 @@ export function createScene(canvas, { season, dark, reduced }) {
     });
 
     function resize() {
+        resetPointer();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const widthChanged = canvas.clientWidth !== w;
         w = canvas.clientWidth;
@@ -199,6 +235,9 @@ export function createScene(canvas, { season, dark, reduced }) {
 
     function draw(dt) {
         time += dt;
+        // Coalesce high-frequency pointer events into one pass per frame.
+        const moved = latest !== previous;
+        const decay = interactive ? Math.exp(-FADE * dt) : 1;
         ctx.clearRect(0, 0, w, h);
         const [back, front] = look[theme].bank;
         drawBank(back, 9, 4);
@@ -210,9 +249,17 @@ export function createScene(canvas, { season, dark, reduced }) {
         if (season === 'summer') drawGrass();
         litter.forEach((l) => drawPiece(ctx, season, { ...l, y: h - heightAt(bank, l.x) + l.depth }));
         bits.forEach((p) => {
+            if (interactive) {
+                if (moved) nudgeSnow(p, latest.x, latest.y, latest.x - previous.x, latest.y - previous.y);
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.vx *= decay;
+                p.vy *= decay;
+            }
             if (dt) step(p, dt);
             drawBit(p);
         });
+        previous = latest;
     }
 
     function loop(now) {
@@ -227,6 +274,11 @@ export function createScene(canvas, { season, dark, reduced }) {
         resize();
         if (reduced) draw(0);
     };
+    if (interactive) {
+        canvas.addEventListener('pointermove', onPointer, { passive: true });
+        canvas.addEventListener('pointerleave', resetPointer);
+        canvas.addEventListener('pointercancel', resetPointer);
+    }
     resize();
     const observer = new ResizeObserver(onResize);
     observer.observe(canvas);
@@ -242,6 +294,9 @@ export function createScene(canvas, { season, dark, reduced }) {
         destroy() {
             cancelAnimationFrame(frame);
             observer.disconnect();
+            canvas.removeEventListener('pointermove', onPointer);
+            canvas.removeEventListener('pointerleave', resetPointer);
+            canvas.removeEventListener('pointercancel', resetPointer);
         },
     };
 }
