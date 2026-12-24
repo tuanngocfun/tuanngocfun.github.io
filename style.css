@@ -78,7 +78,10 @@ main { margin-left:var(--rail); container-type:inline-size }
 .landscape img,canvas { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; object-position:57% 69% }
 [data-theme=dark] .landscape img { filter:brightness(.64) saturate(.72) }
 .intro,section,footer { width:min(100% - 2 * var(--gap),60rem); margin:auto }
-.intro { padding-block:clamp(3rem,5.6vw,5rem); }
+/* Empty space over the painting lets the canvas receive pointer movement.
+   Text and controls retain normal selection and interaction. */
+.intro { padding-block:clamp(3rem,5.6vw,5rem); pointer-events:none }
+.intro > * { width:fit-content; pointer-events:auto }
 .intro .eyebrow { display:flex; align-items:center; gap:.75rem; color:var(--accent); font-size:.8rem }
 .intro .eyebrow::before { content:""; width:2rem; height:2px; background:var(--rust) }
 .role { font-size:1.05rem; line-height:1.58 }
@@ -147,6 +150,10 @@ select { background:var(--paper); border:1px solid var(--line); padding:.65rem; 
   .tools { padding-bottom:max(.55rem,env(safe-area-inset-bottom)) }
   main { margin:0 }
   h1 { font-size:5.5vw }
+}
+/* On wide screens, keep flakes clear of the heading and résumé links. */
+@container (width > 48rem) {
+  canvas[data-season="winter"] { mask-image:linear-gradient(90deg,transparent 40%,black 55%) }
 }
 @container (min-width:80rem) {
   .landscape { width:calc(50% + 16rem) }
