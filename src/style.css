@@ -62,7 +62,7 @@ nav,.contact { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.
 .tools { display:none; justify-content:space-evenly; margin-top:auto; padding-top:.55rem; border-top:1px solid var(--line) }
 .js .tools { display:flex }
 #toggle,[data-theme=dark] .lucide-moon,[data-theme=light] .lucide-sun { display:none }
-@media(min-width:60.01rem) and (max-height:890px) {
+@media(min-width:60.01rem) and (max-height:940px) {
   header { padding:1rem 1rem .5rem }
   .profile img { width:80px; height:80px }
   .profile { gap:.6rem }
@@ -136,7 +136,11 @@ select { background:var(--paper); border:1px solid var(--line); padding:.65rem; 
   :root { --gap:clamp(1.15rem,5.25vw,3.25rem); scroll-padding-top:calc(4.5rem + env(safe-area-inset-top)) }
   body { padding-inline:env(safe-area-inset-left) env(safe-area-inset-right) }
   header { position:relative; width:100%; padding:env(safe-area-inset-top) var(--gap) 0; border:0; border-bottom:1px solid var(--line); max-height:90vh; max-height:90dvh }
-  .js header { position:sticky; top:0 }
+  /* Expanding the menu must not reflow the section being read. */
+  .js header { position:fixed; inset:0 env(safe-area-inset-right) auto env(safe-area-inset-left); width:auto }
+  .js main { padding-top:calc(4rem + env(safe-area-inset-top)) }
+  .js header.open #links { overflow-y:auto; overscroll-behavior:contain }
+  .js header.open .tools,.js header.open .identity { flex:none }
   .identity { display:flex; justify-content:space-between; align-items:center; gap:.4rem; padding:.6rem 0 }
   .profile { display:flex; align-items:center; text-align:left; gap:.75rem; font-size:1.15rem }
   .profile img { width:42px; height:42px; border-width:2px }
@@ -200,6 +204,7 @@ select { background:var(--paper); border:1px solid var(--line); padding:.65rem; 
   .js header:not(.open) #links,nav,.contact>div { display:block }
   .js header:not(.open) .tools { display:flex }
   main { margin-left:env(viewport-segment-left 1 0) }
+  .js main { padding-top:0 }
   dialog { right:calc(100vw - var(--rail)); width:min(23rem, var(--rail) - 1.5rem) }
 }
 @media (vertical-viewport-segments:2) {

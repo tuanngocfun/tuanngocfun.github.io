@@ -30,7 +30,10 @@ root.classList.add('js')
 
 function followScroll() {
   const bottom = innerHeight + scrollY >= root.scrollHeight - 2
-  const index = bottom ? links.length - 1 :
+  // Tall windows can show two destinations at the same maximum scroll offset.
+  const target = links.findIndex(link => link.hash === location.hash)
+  const visibleTarget = target >= 0 && sections[target].getBoundingClientRect().top >= -2
+  const index = bottom ? (visibleTarget ? target : links.length - 1) :
     sections.findLastIndex(s => s.getBoundingClientRect().top <= Math.max(100, innerHeight * 0.25))
   links.forEach((link, i) => {
     if (i === index) link.setAttribute('aria-current', 'location')
@@ -48,7 +51,11 @@ function legacyRoute() {
   }
 }
 legacyRoute()
-window.addEventListener('hashchange', legacyRoute)
+window.addEventListener('hashchange', () => {
+  legacyRoute()
+  followScroll()
+})
+new ResizeObserver(followScroll).observe(select('main'))
 window.addEventListener('scroll', followScroll, { passive:true })
 window.addEventListener('resize', followScroll)
 followScroll()
