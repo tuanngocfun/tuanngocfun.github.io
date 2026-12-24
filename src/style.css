@@ -61,7 +61,7 @@ nav,.contact { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.
 .contact a:is(:hover,:focus-visible) .lucide-arrow-up-right { opacity:1 }
 .tools { display:none; justify-content:space-evenly; margin-top:auto; padding-top:.55rem; border-top:1px solid var(--line) }
 .js .tools { display:flex }
-#toggle,[data-theme=dark] .lucide-moon,[data-theme=light] .lucide-sun { display:none }
+.tools span,#toggle,[data-theme=dark] .lucide-moon,[data-theme=light] .lucide-sun { display:none }
 @media(min-width:60.01rem) and (max-height:940px) {
   header { padding:1rem 1rem .5rem }
   .profile img { width:80px; height:80px }
@@ -129,6 +129,7 @@ dialog::backdrop { background:#0a1a2180 }
 dialog h2 { font-size:1.5rem }
 dialog label { display:block; margin-top:1rem; font-weight:600 }
 select,audio { display:block; width:100%; margin:.5rem 0 1rem }
+select:disabled { opacity:.6; cursor:default }
 select { background:var(--paper); border:1px solid var(--line); padding:.65rem; border-radius:.45rem }
 .controls button { padding:0 .5rem }
 
@@ -151,6 +152,8 @@ select { background:var(--paper); border:1px solid var(--line); padding:.65rem; 
   .contact a .lucide-arrow-up-right { display:none }
   .contact .eyebrow { margin-left:.5rem }
   nav,.contact { padding-top:.5rem; margin-top:0 }
+  .tools button[data-dialog="seasons"] { padding-inline:.5rem; font-size:.9rem; font-weight:600 }
+  .tools span { display:inline }
   .tools { padding-bottom:max(.55rem,env(safe-area-inset-bottom)) }
   main { margin:0 }
   h1 { font-size:5.5vw }
@@ -196,6 +199,7 @@ select { background:var(--paper); border:1px solid var(--line); padding:.65rem; 
 }
 @media(max-width:19rem) {
   nav,.contact>div { grid-template-columns:1fr }
+  .tools span { display:none }
 }
 @media (horizontal-viewport-segments:2) {
   :root { --rail:env(viewport-segment-right 0 0); --gap:1.3rem; scroll-padding-top:0 }

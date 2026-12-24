@@ -30,7 +30,7 @@ Publication titles and author order follow [ORCID](https://orcid.org/0009-0002-8
 
 ## Architecture and tests
 
-[The build](src/build.jsx) uses React to generate static HTML, creates WebP previews, copies local fonts with their licenses and keeps the original public assets available. The browser receives plain CSS and JavaScript. Navigation and publications work without scripts. Old links such as `#/experience` still resolve with scripts enabled. The seasonal scene pauses off screen and respects reduced motion. Music waits for Play.
+[The build](src/build.jsx) uses React to generate static HTML, creates WebP previews, copies local fonts with their licenses and keeps the original public assets available. The browser receives plain CSS and JavaScript. Navigation and publications work without scripts. Old links such as `#/experience` still resolve with scripts enabled. The seasonal scene pauses off screen. Open **Seasonal effects → Motion** to choose **Follow device** (the default), **Play animation** or **Pause animation**. The last two choices apply only to the landscape and are saved in this browser. **Follow device** respects Reduce Motion, including changes made while the page is open. Choosing **Off** under Season hides the effect regardless of the motion choice. Music waits for Play.
 
 ```sh
 npm run build
