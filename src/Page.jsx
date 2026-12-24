@@ -55,7 +55,7 @@ function Navigation() {
     </div>
     <div className="tools">
       <button id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode"><Moon/><Sun/></button>
-      <button data-dialog="seasons" aria-label="Seasonal effects" title="Seasonal effects"><Leaf/></button>
+      <button data-dialog="seasons" aria-label="Seasonal effects" title="Seasonal effects"><Leaf/><span>Seasonal effects</span></button>
       <button data-dialog="player" aria-label="Music player" title="Music player"><Music2/></button>
     </div>
   </header>
@@ -66,11 +66,19 @@ function Settings() {
   return <>
     <dialog id="seasons" aria-label="Seasonal effects">
       <form method="dialog"><h2>Seasonal effects</h2><button aria-label="Close"><X/></button></form>
-      <label>Landscape animation
-        <select id="season">{CHOICES.map(c =>
+      <label>Season
+        <select autoComplete="off" id="season">{CHOICES.map(c =>
           <option key={c} value={c}>{c === 'auto' ? 'Automatic' : c[0].toUpperCase()+c.slice(1)}</option>)}</select>
       </label>
-      <small>Automatic follows the seasons in the Northern Hemisphere. Reduced motion keeps the scene still.</small>
+      <small>Automatic follows the seasons in the Northern Hemisphere.</small>
+      <label>Motion
+        <select autoComplete="off" id="motion" aria-describedby="motion-note">
+          <option value="device">Follow device</option>
+          <option value="play">Play animation</option>
+          <option value="pause">Pause animation</option>
+        </select>
+      </label>
+      <small id="motion-note" aria-live="polite"></small>
     </dialog>
     <dialog id="player" aria-label="Music player">
       <form method="dialog"><h2>Music</h2><button aria-label="Close"><X/></button></form>
