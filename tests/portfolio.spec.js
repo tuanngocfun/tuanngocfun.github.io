@@ -24,6 +24,14 @@ test('layouts reflow across folded, landscape, tablet and desktop widths', async
 })
 
 test('phone menu, old URLs, persisted preferences and on-demand music', async ({page}) => {
+  // Exercise the control flow without downloading or playing any tracks.
+  await page.addInitScript(() => {
+    window.playRequests = []
+    HTMLMediaElement.prototype.play = function () {
+      window.playRequests.push(this.getAttribute('src'))
+      return Promise.resolve()
+    }
+  })
   const media = []
   page.on('request', r => { if (r.url().includes('/audio/')) media.push(r.url()) })
   await page.setViewportSize({width:390,height:844})
@@ -52,7 +60,7 @@ test('phone menu, old URLs, persisted preferences and on-demand music', async ({
   expect(await page.locator('#track').inputValue()).toBe(first)
   expect(media).toEqual([])
   await page.locator('#play').click()
-  await expect.poll(() => media.length).toBeGreaterThan(0)
+  expect(await page.evaluate(() => window.playRequests)).toEqual([first])
   await expect(page.locator('audio')).toBeVisible()
 })
 
