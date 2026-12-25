@@ -7,7 +7,7 @@ test('layouts reflow across folded, landscape, tablet and desktop widths', async
   await page.goto('/')
   await page.evaluate(() => document.fonts.ready)
   await page.locator('.more > summary').click()
-  await expect(page.locator('.project:visible')).toHaveCount(9)
+  await expect(page.locator('.project:visible')).toHaveCount(12)
   for (const [width,height] of [[280,653],[320,568],[360,800],[390,844],[412,915],[540,720],[568,320],[720,540],[768,1024],[820,1180],[960,640],[961,640],[1024,768],[1280,720],[1440,900],[1920,1080]]) {
     await page.setViewportSize({width,height})
     const overflow = await page.evaluate(() => [...document.querySelectorAll('html,header,section,article,.hero')].filter(el => el.scrollWidth > el.clientWidth + 1).map(el=>el.tagName))

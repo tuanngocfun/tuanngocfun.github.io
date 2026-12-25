@@ -26,6 +26,68 @@
       ]
     },
     {
+      "image": "images/projects/agentic-os-harness.webp",
+      "title": "Agentic OS Harness",
+      "bodyText": "- Built a small teaching operating system for 32-bit x86 in C and NASM that boots in QEMU into a user-mode shell.\n- Two-stage bootloader, paging with per-process address spaces, copy-on-write fork, preemptive scheduling and a persistent SimpleFS disk\n- User-mode shell with pipes, redirection, background jobs and Ctrl-C; programs such as ls, ps, wc, free and uptime\n- Every feature has a QEMU-booted test; 22 known attacks and faults are blocked by red-team tests\n- Tech: C, NASM, x86, QEMU, Make, ELF",
+      "links": [
+        {
+          "text": "GitHub",
+          "href": "https://github.com/tuanngocfun/agentic-os-harness"
+        }
+      ],
+      "tags": [
+        "C",
+        "NASM",
+        "x86",
+        "QEMU",
+        "Operating Systems"
+      ]
+    },
+    {
+      "image": "images/projects/after-hours-arcade.webp",
+      "title": "After Hours Arcade",
+      "bodyText": "- Built seven original browser games (Tetris, Alien Shooter, Chess, Tidewall, Glide Hockey, Signwright and Quarter Turn) in one retro arcade hub.\n- Hub cabinets play live demos on the real game engines\n- Eight original songs and per-game sound effects, saved settings, 24 tokens to earn and local high scores\n- No build step: native ES modules, HTML5 Canvas and CSS, served from a Cloudflare Worker\n- Tech: JavaScript, HTML5 Canvas, Web Audio, Cloudflare Workers",
+      "links": [
+        {
+          "text": "Play",
+          "href": "https://arcade-trio.tuanngoccs50.workers.dev/"
+        },
+        {
+          "text": "GitHub",
+          "href": "https://github.com/tuanngocfun/vibe-coding-projects/tree/main/arcade-trio"
+        }
+      ],
+      "tags": [
+        "JavaScript",
+        "Canvas",
+        "Web Audio",
+        "Cloudflare Workers",
+        "Games"
+      ]
+    },
+    {
+      "image": "images/projects/comma-lab.webp",
+      "title": "Comma Lab - Semantic Dashcam Compression",
+      "bodyText": "- Built a semantic video codec for the comma.ai compression challenge that keeps what driving models perceive instead of raw pixels.\n- Best local run semantic_v2_rdo scored **0.67789** on the public clip (193,411 bytes), **4.82×** better than the best local HEVC control\n- Deterministic, pure-integer-entropy decoder evaluated in a clean decoder-only directory; runs on A100 through Slurm\n- Local reconstructed scores, not an official submission\n- Tech: Python, PyTorch, HEVC/FFmpeg, entropy coding, Slurm",
+      "links": [
+        {
+          "text": "GitHub",
+          "href": "https://github.com/tuanngocfun/vibe-coding-projects/tree/main/comma-lab"
+        },
+        {
+          "text": "Write-up",
+          "href": "https://github.com/tuanngocfun/vibe-coding-projects/tree/main/comma-lab/writeup/README.md"
+        }
+      ],
+      "tags": [
+        "Python",
+        "PyTorch",
+        "Video Compression",
+        "Computer Vision",
+        "Slurm"
+      ]
+    },
+    {
       "title": "Green Travel",
       "bodyText": "- Built a mobile app that identifies how people travel from sensor data, tracks emissions and rewards greener journeys.\n- Deployed a sensor-classification API with **97.83% accuracy** on collected test data and **93.48% accuracy** on Kaggle test data using NN/CNN variants\n- Tech: React Native, TypeScript, Firebase Cloud Functions, Firestore, PostgreSQL/Cloud SQL, FastAPI, Docker, REST APIs, Polygon Amoy, Solidity/Hardhat, wallet/reward contracts",
       "links": [],
@@ -40,7 +102,7 @@
         "AI",
         "Blockchain"
       ],
-      "illustration": "route"
+      "image": "images/projects/green-travel.png"
     },
     {
       "image": "images/projects/portfolio-preview.webp",
@@ -79,7 +141,7 @@
         "Pentesting",
         "MVC"
       ],
-      "illustration": "security"
+      "image": "images/projects/web-vuln-defense.png"
     },
     {
       "title": "DNA Storage - Locally Balanced Constraints",
