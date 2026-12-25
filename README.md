@@ -20,10 +20,10 @@ Edit the JSON files in [public/profile](public/profile). Each build renders them
 | File | What it controls |
 | --- | --- |
 | [about.json](public/profile/about.json) | Name, role, photo, résumé URL, introduction, awards and activities |
-| [experiences.json](public/profile/experiences.json) | Current teaching role, course, institution and past work. Replace `Present` with a date range when the start month is known. |
+| [experiences.json](public/profile/experiences.json) | Teaching role, course, institution and past work. A date such as `From Jan 2027` also appears beside the role at the top of the page. Once the job starts, change it to `Jan 2027 – Present`. |
 | [social.json](public/profile/social.json) | Contact labels and URLs. Keep the email and Scholar keys for the quick links. |
-| [publications.json](public/profile/publications.json) | Papers in display order, author highlighting, DOI, venue, pages and illustration |
-| [projects.json](public/profile/projects.json) | First three projects, expandable archive, links and tools. Set an image relative to `public/` or choose a diagram from `src/Page.jsx`. |
+| [publications.json](public/profile/publications.json) | Papers in display order, author highlighting, DOI, optional preprint link, venue, pages and illustration |
+| [projects.json](public/profile/projects.json) | First three projects, expandable archive, links and tools. Every project needs an `image` relative to `public/`. Use `imageNote` to caption a diagram, a test setup or anything else a visitor could misread. |
 | [education.json](public/profile/education.json) and [skills.json](public/profile/skills.json) | Academic history and technical skills |
 
 Publication titles and author order follow [ORCID](https://orcid.org/0009-0002-8306-6269). The venue labels use the event years from [ICDAR 2026](https://dblp.dagstuhl.de/rec/conf/icdar/NguyenTNNLN26.html) and [ICDAR 2025 Workshops](https://dblp.org/rec/conf/icdar/NguyenNDMD25.html). The résumé button opens the existing Google Drive document. Updating the site does not edit that document.
@@ -31,6 +31,8 @@ Publication titles and author order follow [ORCID](https://orcid.org/0009-0002-8
 ## Architecture and tests
 
 [The build](src/build.jsx) uses React to generate static HTML, creates WebP previews, copies local fonts with their licenses and keeps the original public assets available. The browser receives plain CSS and JavaScript. Navigation and publications work without scripts. Old links such as `#/experience` still resolve with scripts enabled. The seasonal scene pauses off screen. Open **Seasonal effects → Motion** to choose **Follow device** (the default), **Play animation** or **Pause animation**. The last two choices apply only to the landscape and are saved in this browser. **Follow device** respects Reduce Motion, including changes made while the page is open. Choosing **Off** under Season hides the effect regardless of the motion choice. Music waits for Play.
+
+An animated GIF or WebP project image becomes a still of its last frame plus a moving version. The moving one plays by itself unless the device asks for reduced motion, and each has its own play/pause button.
 
 ```sh
 npm run build
