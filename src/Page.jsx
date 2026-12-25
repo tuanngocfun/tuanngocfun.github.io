@@ -93,6 +93,7 @@ function Settings() {
 
 function Introduction() {
   const role = experiences[0]
+  const upcoming = role.dateText.startsWith('From ') // not started yet, so say when
   return <>
     <div className="hero">
       <div className="landscape" aria-hidden="true">
@@ -103,7 +104,7 @@ function Introduction() {
       <div className="intro">
         <p className="eyebrow">{about.role}</p>
         <h1>{about.name}</h1>
-        <p className="role"><strong>{role.title}</strong><br/>{role.course}<br/>{role.subtitle}</p>
+        <p className="role"><strong>{role.title}{upcoming && ', from'+role.dateText.slice(4)}</strong><br/>{role.course}<br/>{role.subtitle}</p>
         <div className="actions">
           <a className="primary" href={about.resume}><FileText/>View résumé<ArrowUpRight/></a>
           <a href={contact('email')}><Mail/>Email me</a>

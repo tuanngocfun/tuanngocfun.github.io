@@ -32,7 +32,7 @@
     {
       "image": "images/projects/agentic-os-harness.webp",
       "title": "Agentic OS Harness",
-      "bodyText": "- Built a small teaching operating system for 32-bit x86 in C and NASM that boots in QEMU into a user-mode shell.\n- Two-stage bootloader, paging with per-process address spaces, copy-on-write fork, preemptive scheduling and a persistent SimpleFS disk\n- User-mode shell with pipes, redirection, background jobs and Ctrl-C; programs such as ls, ps, wc, free and uptime\n- Every feature has a QEMU-booted test; 22 known attacks and faults are blocked by red-team tests\n- Tech: C, NASM, x86, QEMU, Make, ELF",
+      "bodyText": "- Built a small teaching operating system for 32-bit x86 in C and NASM. It boots in QEMU into a command shell that runs in user mode.\n- It has a two-stage bootloader, a separate address space for each process, copy-on-write fork, preemptive scheduling and a file system that keeps files between boots\n- The shell has pipes, redirection, background jobs and Ctrl-C, plus programs such as ls, ps, wc, free and uptime\n- Every feature has an automated test. All but one boot the system in QEMU, and the suite checks that 22 known attacks and faults are blocked\n- The tests cover one emulated machine. This is a learning project, not production software\n- Tech: C, NASM, x86, QEMU, Make, ELF",
       "links": [
         {
           "text": "GitHub",
@@ -58,7 +58,7 @@
     {
       "image": "images/projects/after-hours-arcade.webp",
       "title": "After Hours Arcade",
-      "bodyText": "- Built seven original browser games (Tetris, Alien Shooter, Chess, Tidewall, Glide Hockey, Signwright and Quarter Turn) in one retro arcade hub.\n- Hub cabinets play live demos on the real game engines\n- Eight original songs and per-game sound effects, saved settings, 24 tokens to earn and local high scores\n- No build step: native ES modules, HTML5 Canvas and CSS, served from a Cloudflare Worker\n- Tech: JavaScript, HTML5 Canvas, Web Audio, Cloudflare Workers",
+      "bodyText": "- Built a browser arcade with seven games: three classics (Tetris, Alien Shooter and Chess) and four original games (Tidewall, Glide Hockey, Signwright and Quarter Turn).\n- The cabinets on the front page play live demos on the real game engines\n- Eight original songs, sound effects for each game, saved settings and 24 tokens to earn. High scores stay in the player’s own browser\n- No build step for the front end: native ES modules, HTML5 Canvas and CSS, served from a Cloudflare Worker\n- Tech: JavaScript, HTML5 Canvas, Web Audio, Cloudflare Workers",
       "links": [
         {
           "text": "Play",
@@ -84,7 +84,7 @@
     {
       "image": "images/projects/comma-lab.webp",
       "title": "Comma Lab - Semantic Dashcam Compression",
-      "bodyText": "- Built a semantic video codec for the comma.ai compression challenge that keeps what driving models perceive instead of raw pixels.\n- Best local run semantic_v2_rdo scored **0.67789** on the public clip (193,411 bytes), **4.82×** better than the best local HEVC control\n- Deterministic, pure-integer-entropy decoder evaluated in a clean decoder-only directory; runs on A100 through Slurm\n- Local reconstructed scores, not an official submission\n- Tech: Python, PyTorch, HEVC/FFmpeg, entropy coding, Slurm",
+      "bodyText": "- Built a video codec for the comma.ai compression challenge. It keeps what the scoring networks measure, the road’s layout and the car’s motion, instead of every pixel.\n- On the challenge’s one public clip, my best version scored **0.678** against 3.266 for my best HEVC setting. Lower is better\n- It packs that 37.5 MB clip into 193 KB, against 1.2 MB for HEVC. The decoded frames are made for the networks, not for people to watch\n- I measured these scores myself on an A100 GPU. They are not official, and the leading public entries score better\n- The write-up explains the method and its limits, and discloses that coding agents helped\n- Tech: Python, PyTorch, HEVC/FFmpeg, entropy coding, Slurm",
       "links": [
         {
           "text": "GitHub",
