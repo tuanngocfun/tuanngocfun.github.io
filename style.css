@@ -19,7 +19,7 @@ a { text-decoration:none; color:var(--accent); font-weight:600 }
 a:hover { text-decoration:underline; text-underline-offset:4px }
 a,button,summary { touch-action:manipulation }
 button,select { color:inherit; background:none; font:inherit; border:none; padding:0; cursor:pointer }
-button,summary,.actions a,.heading a,footer a,.project-links a { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:44px }
+button,summary,.actions a,.heading a,footer a,.more-links a { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:44px }
 button { min-width:44px; border-radius:9px }
 button:hover,button.playing { background:var(--highlight); color:var(--accent) }
 :focus-visible { outline:3px solid var(--rust); outline-offset:2px }
@@ -28,13 +28,13 @@ svg,.brand { width:1.18rem; height:1.18rem; flex:none }
 svg { vertical-align:middle }
 .brand { background:currentColor; mask-size:contain; mask-repeat:no-repeat }
 .lucide-arrow-up-right { width:1rem; height:1rem }
-h1,h2,h3,p,dl,dd { margin:0 }
+h1,h2,h3,p,dl,dd,figure { margin:0 }
 strong,dt { font-weight:650; color:var(--ink) }
 h1,h2,h3 { font-family:var(--serif); font-weight:600; color:var(--ink); text-wrap:pretty }
 h1 { font-size:clamp(2.55rem,4.55vw,4.4rem); line-height:1.09; letter-spacing:-.055em; margin:.7rem 0 1.1rem }
 h2 { font-size:clamp(1.75rem,2.2vw,2.15rem); line-height:1.25; letter-spacing:-.036em; margin-bottom:1rem }
 h3 { font-size:1.3rem; line-height:1.3; letter-spacing:-.022em; margin-bottom:.4rem }
-small,.authors,.date { font-size:.9rem; line-height:1.55; color:var(--quiet) }
+small,.authors,.date,figcaption { font-size:.9rem; line-height:1.55; color:var(--quiet) }
 small { display:block; margin-top:.4rem }
 p+p { margin-top:.7rem }
 .eyebrow { font-size:.73rem; font-weight:750; color:var(--quiet); letter-spacing:.15em; text-transform:uppercase }
@@ -94,7 +94,7 @@ section>p { max-width:82ch }
 .bio p { font-size:1.035rem }
 .heading,footer,.controls,dialog form { display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap }
 .heading { margin-bottom:1rem }
-.heading a,footer a,.project-links a { font-size:.92rem; gap:.3rem }
+.heading a,footer a,.more-links a { font-size:.92rem; gap:.3rem }
 .heading h2,dialog h2 { margin:0 }
 .paper,.timeline,.project { display:grid; align-items:start; gap:1.5rem; padding-block:1.55rem }
 article+article { border-top:1px solid var(--line) }
@@ -110,13 +110,12 @@ article:last-child { padding-bottom:0 }
 .timeline p { margin-top:.6rem }
 .timeline+h3 { margin-top:1.5rem }
 .project { grid-template-columns:28% 1fr }
-.project img { width:100%; height:auto; border-radius:8px; border:1px solid var(--line) }
-.diagram {
-  aspect-ratio:16/9; display:grid; place-items:center; color:var(--accent); border-radius:8px;
-  background:radial-gradient(circle, #659c923b 1px,transparent 1px) 0 0 / 12px 12px var(--highlight);
-}
-.diagram svg { width:38%; height:62%; stroke-width:1.1 }
-.project-links { display:flex; gap:1.5rem }
+.project img { display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line) }
+figcaption { margin-top:.45rem }
+.preview { position:relative }
+.preview button { position:absolute; right:.4rem; bottom:.4rem; background:var(--bg); border:1px solid var(--line) }
+.preview [aria-pressed=false] .lucide-pause,.preview [aria-pressed=true] .lucide-play { display:none }
+.more-links { display:flex; flex-wrap:wrap; column-gap:1.5rem }
 summary { cursor:pointer; color:var(--accent); font-weight:600; font-size:.92rem; list-style:none }
 summary::-webkit-details-marker { display:none }
 details[open]>summary svg { transform:rotate(180deg) }
@@ -180,7 +179,7 @@ select { background:var(--paper); border:1px solid var(--line); padding:.65rem; 
 }
 @container (max-width:35rem) {
   .project,.paper { grid-template-columns:1fr }
-  .project img,.diagram { max-width:24rem }
+  figure { max-width:24rem }
   .paper img { width:7.5rem }
   .heading { gap:0 }
   h3 { font-size:1.22rem }
@@ -217,7 +216,7 @@ select { background:var(--paper); border:1px solid var(--line); padding:.65rem; 
 }
 @media(prefers-reduced-motion:reduce) { :root { scroll-behavior:auto } }
 @media print {
-  header,.actions,footer,canvas,.landscape,.skip { display:none!important }
+  header,.actions,footer,canvas,.landscape,.skip,.preview button { display:none!important }
   main { margin:0 }
   article { break-inside:avoid }
   .intro,section { width:100%; padding:1rem 0 }
