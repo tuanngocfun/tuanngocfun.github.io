@@ -11,7 +11,8 @@ const MAX_GUST = 110; // CSS pixels per second
 const FADE = 3; // about 95% of extra speed is gone after one second
 
 // Move only pieces near the pointer (snow, petals, fireflies, leaves). A soft edge avoids a visible ring.
-export function nudgeSnow(flake, x, y, dx, dy, maxSize = LOOK.winter.size[1]) {
+// Falling pieces keep falling when swept upwards; fireflies float, so they may rise as fast as they sink.
+export function nudgeSnow(flake, x, y, dx, dy, maxSize = LOOK.winter.size[1], maxRise = 0.75 * flake.v) {
     const distance2 = (flake.x - x) ** 2 + (flake.y - y) ** 2;
     if (distance2 >= RADIUS ** 2) return;
     const depth = Math.min(1, flake.r / maxSize) ** 2;
@@ -20,8 +21,12 @@ export function nudgeSnow(flake, x, y, dx, dy, maxSize = LOOK.winter.size[1]) {
     const vy = flake.vy + dy * strength * 0.3;
     const scale = MAX_GUST / Math.max(MAX_GUST, Math.hypot(vx, vy));
     flake.vx = vx * scale;
-    flake.vy = Math.max(-0.75 * flake.v, Math.min(MAX_GUST * 0.3, vy * scale));
+    const maxSink = MAX_GUST * 0.3;
+    flake.vy = Math.max(-Math.min(maxRise, maxSink), Math.min(maxSink, vy * scale));
 }
+
+// Fireflies never land, so the mouse could sweep them away for good. Each one heads back to its own spot (px/s).
+const homeward = (from, to) => Math.max(-25, Math.min(25, (to - from) / 4));
 
 // The bank is a height map: one number per column.
 export function makeBank(width) {
@@ -86,6 +91,7 @@ export function createScene(canvas, { season, dark, reduced }) {
     let time = 0;
 
     const interactive = !reduced; // every season reacts to the cursor
+    const maxRise = season === 'summer' ? Infinity : undefined;
     let previous = null;
     let latest = null;
 
@@ -188,8 +194,15 @@ export function createScene(canvas, { season, dark, reduced }) {
         p.rot += p.spin * dt;
         p.x += (Math.sin(p.phase) * look.sway + (season === 'summer' ? 0 : wind)) * dt;
         if (season === 'summer') {
-            p.y += Math.cos(p.phase * 0.7) * p.v * dt - (theme === 'light' ? p.v * dt : 0);
-            if (p.y < -10) p.y = h;
+            p.home ??= { x: p.x, y: p.y };
+            p.x += homeward(p.x, p.home.x) * dt;
+            p.y += Math.cos(p.phase * 0.7) * p.v * dt;
+            if (theme === 'dark') {
+                p.y += homeward(p.y, p.home.y) * dt;
+            } else { // by day they rise and start again from the ground
+                p.y -= p.v * dt;
+                if (p.y < -10) p.y = h;
+            }
         } else {
             p.y += p.v * dt;
             const ground = h - heightAt(bank, p.x);
@@ -204,6 +217,7 @@ export function createScene(canvas, { season, dark, reduced }) {
                 Object.assign(p, spawn(false));
             }
         }
+        if (season === 'summer') return; // they come home, so they never re-enter from the other side
         if (p.x < -12) p.x = w + 10;
         if (p.x > w + 12) p.x = -10;
     }
@@ -250,7 +264,7 @@ export function createScene(canvas, { season, dark, reduced }) {
         litter.forEach((l) => drawPiece(ctx, season, { ...l, y: h - heightAt(bank, l.x) + l.depth }));
         bits.forEach((p) => {
             if (interactive) {
-                if (moved) nudgeSnow(p, latest.x, latest.y, latest.x - previous.x, latest.y - previous.y, look.size[1]);
+                if (moved) nudgeSnow(p, latest.x, latest.y, latest.x - previous.x, latest.y - previous.y, look.size[1], maxRise);
                 p.x += p.vx * dt;
                 p.y += p.vy * dt;
                 p.vx *= decay;
