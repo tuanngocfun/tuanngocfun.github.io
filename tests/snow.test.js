@@ -125,12 +125,12 @@ test('touch, drags, stale coordinates, changed pointers, exit and resize cannot 
   for (const c of samples) assert.deepEqual(c.flake,control.flake)
 })
 
-test('only animated winter registers input and destruction frees all resources', t => {
+test('every animated season registers input and destruction frees all resources', t => {
   const {start,frames} = harness(t)
   for (const season of ['winter','spring','summer','autumn']) {
     for (const reduced of [true,false]) {
       const c = start(season,reduced)
-      assert.equal(c.listeners.has('pointermove'),season==='winter' && !reduced)
+      assert.equal(c.listeners.has('pointermove'),!reduced)
       assert.equal(frames.size,reduced ? 0 : 1)
       c.scene.destroy()
       assert.equal(c.listeners.size,0)

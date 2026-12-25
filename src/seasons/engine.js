@@ -10,11 +10,11 @@ const PUSH = 0.8;
 const MAX_GUST = 110; // CSS pixels per second
 const FADE = 3; // about 95% of extra speed is gone after one second
 
-// Move only flakes near the pointer. A soft edge avoids a visible ring.
-export function nudgeSnow(flake, x, y, dx, dy) {
+// Move only pieces near the pointer (snow, petals, fireflies, leaves). A soft edge avoids a visible ring.
+export function nudgeSnow(flake, x, y, dx, dy, maxSize = LOOK.winter.size[1]) {
     const distance2 = (flake.x - x) ** 2 + (flake.y - y) ** 2;
     if (distance2 >= RADIUS ** 2) return;
-    const depth = (flake.r / LOOK.winter.size[1]) ** 2;
+    const depth = Math.min(1, flake.r / maxSize) ** 2;
     const strength = PUSH * depth * (1 - distance2 / RADIUS ** 2) ** 2;
     const vx = flake.vx + dx * strength;
     const vy = flake.vy + dy * strength * 0.3;
@@ -85,7 +85,7 @@ export function createScene(canvas, { season, dark, reduced }) {
     let last = 0;
     let time = 0;
 
-    const interactive = season === 'winter' && !reduced;
+    const interactive = !reduced; // every season reacts to the cursor
     let previous = null;
     let latest = null;
 
@@ -250,7 +250,7 @@ export function createScene(canvas, { season, dark, reduced }) {
         litter.forEach((l) => drawPiece(ctx, season, { ...l, y: h - heightAt(bank, l.x) + l.depth }));
         bits.forEach((p) => {
             if (interactive) {
-                if (moved) nudgeSnow(p, latest.x, latest.y, latest.x - previous.x, latest.y - previous.y);
+                if (moved) nudgeSnow(p, latest.x, latest.y, latest.x - previous.x, latest.y - previous.y, look.size[1]);
                 p.x += p.vx * dt;
                 p.y += p.vy * dt;
                 p.vx *= decay;
