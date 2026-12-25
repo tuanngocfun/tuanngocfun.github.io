@@ -24,6 +24,7 @@ test('navigation, dialogs and main content stay clear of the hinge', async ({pag
 
 test('automated accessibility checks in both themes', async ({page}) => {
   await page.goto('/')
+  await page.locator('.more > summary').click()
   for (const theme of ['light','dark']) {
     if (theme === 'dark') await page.locator('#theme').click()
     const {violations} = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()

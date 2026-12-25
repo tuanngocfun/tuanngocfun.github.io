@@ -112,6 +112,9 @@ article:last-child { padding-bottom:0 }
 .project { grid-template-columns:28% 1fr }
 .project img { display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line) }
 figcaption { margin-top:.45rem }
+.preview { position:relative }
+.preview button { position:absolute; right:.4rem; bottom:.4rem; background:var(--bg); border:1px solid var(--line) }
+.preview [aria-pressed=false] .lucide-pause,.preview [aria-pressed=true] .lucide-play { display:none }
 .more-links { display:flex; flex-wrap:wrap; column-gap:1.5rem }
 summary { cursor:pointer; color:var(--accent); font-weight:600; font-size:.92rem; list-style:none }
 summary::-webkit-details-marker { display:none }
@@ -213,7 +216,7 @@ select { background:var(--paper); border:1px solid var(--line); padding:.65rem; 
 }
 @media(prefers-reduced-motion:reduce) { :root { scroll-behavior:auto } }
 @media print {
-  header,.actions,footer,canvas,.landscape,.skip { display:none!important }
+  header,.actions,footer,canvas,.landscape,.skip,.preview button { display:none!important }
   main { margin:0 }
   article { break-inside:avoid }
   .intro,section { width:100%; padding:1rem 0 }

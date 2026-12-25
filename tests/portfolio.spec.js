@@ -70,5 +70,6 @@ test('content and navigation work without JavaScript', async ({browser}) => {
   await page.locator('nav a[href="#projects"]').click()
   await expect(page.locator('#projects h2')).toBeInViewport()
   await expect(page.locator('.paper')).toHaveCount(2)
+  await expect(page.locator('.preview button:visible')).toHaveCount(0)
   await page.close()
 })

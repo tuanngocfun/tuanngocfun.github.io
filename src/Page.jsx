@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import {
   ArrowUpRight, ArrowUp, Menu, X, Mail, BookOpen, BriefcaseBusiness, UserRound,
   FolderOpen, GraduationCap, Layers, FileText, Sun, Moon, Music2, Leaf, ChevronDown,
-  SkipForward, SkipBack, Play
+  SkipForward, SkipBack, Play, Pause
 } from 'lucide-react'
 import { CHOICES } from './seasons/config.js'
 
@@ -149,9 +149,13 @@ function Project({ item, index }) {
   const [summary,...notes] = item.bodyText.replaceAll('**','').split('\n').map(line => line.replace(/^- /,''))
   return <article className="project">
     <figure>
-      <a href={item.image} aria-label={'Open image for '+item.title}>
-        <img src={'project-'+index+'.webp'} width="480" height="270" alt="" loading="lazy"/>
-      </a>
+      <div className="preview">
+        <a href={item.image} aria-label={'Open '+(item.moving ? 'animation' : 'image')+' for '+item.title}>
+          <img src={'project-'+index+'.webp'} width="480" height="270" alt="" loading="lazy"/>
+        </a>
+        {item.moving && <button hidden data-motion={'project-'+index+'-motion.webp'} aria-pressed="false"
+          aria-label={'Play preview of '+item.title}><Play/><Pause/></button>}
+      </div>
       {item.imageNote && <figcaption>{item.imageNote}</figcaption>}
     </figure>
     <div><h3>{item.title}</h3><p>{summary}</p>
