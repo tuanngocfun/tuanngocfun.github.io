@@ -54,7 +54,7 @@
         },
         {
           "text": "GitHub",
-          "href": "https://github.com/tuanngocfun/vibe-coding-projects/tree/main/arcade-trio"
+          "href": "https://github.com/tuanngocfun/vibe-coding-projects/tree/projects/arcade-trio"
         }
       ],
       "tags": [
@@ -72,11 +72,11 @@
       "links": [
         {
           "text": "GitHub",
-          "href": "https://github.com/tuanngocfun/vibe-coding-projects/tree/main/comma-lab"
+          "href": "https://github.com/tuanngocfun/vibe-coding-projects/tree/projects/comma-lab"
         },
         {
           "text": "Write-up",
-          "href": "https://github.com/tuanngocfun/vibe-coding-projects/tree/main/comma-lab/writeup/README.md"
+          "href": "https://github.com/tuanngocfun/vibe-coding-projects/blob/projects/comma-lab/writeup/README.md"
         }
       ],
       "tags": [
