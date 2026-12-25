@@ -54,14 +54,17 @@ function harness(t) {
     disconnect() { this.disconnected = true }
   })
   t.mock.method(Math,'random',()=>0.5)
-  function start(season='winter',reduced=false) {
+  function start(season='winter',reduced=false,dark=false) {
     const listeners = new Map()
     const noop = () => {}
     const context = {
-      setTransform:noop, clearRect:noop, beginPath:noop, moveTo:noop, lineTo:noop,
+      setTransform:noop, clearRect() { canvas.pieces = [] }, beginPath:noop, moveTo:noop, lineTo:noop,
       closePath:noop, fill:noop, stroke:noop, save:noop, restore:noop, translate:noop,
       rotate:noop, bezierCurveTo:noop, quadraticCurveTo:noop, rect:noop,
-      arc(x,y,r) { if (r===2.5) canvas.flake = {x,y} }
+      arc(x,y,r) {
+        canvas.pieces.push({x,y,r})
+        if (r===2.5) canvas.flake = {x,y}
+      }
     }
     const canvas = {
       clientWidth:400, clientHeight:400, listeners,
@@ -74,7 +77,7 @@ function harness(t) {
         })
       },
     }
-    canvas.scene = createScene(canvas,{season,reduced,dark:false})
+    canvas.scene = createScene(canvas,{season,reduced,dark})
     return canvas
   }
   function frame(time) {
@@ -125,12 +128,46 @@ test('touch, drags, stale coordinates, changed pointers, exit and resize cannot 
   for (const c of samples) assert.deepEqual(c.flake,control.flake)
 })
 
-test('only animated winter registers input and destruction frees all resources', t => {
+test('fireflies swept away by the mouse come back to their own spots', t => {
+  const {start,frame} = harness(t)
+  let seed = 7
+  Math.random.mock.mockImplementation(() => (seed = seed*16807 % 2147483647)/2147483647)
+  let time = 0
+  const seconds = (n,act=()=>{}) => { for (let i=0;i<n*25;i++) { act(i); frame(time+=40) } }
+  for (const dark of [true,false]) {
+    const c = start('summer',false,dark)
+    const fireflies = () => c.pieces.filter(p => p.r<=3) // without their glow
+    seconds(0.2)
+    const before = fireflies()
+    assert.ok(before.length>=6)
+    seconds(60,i => c.move(i*23%400,{offsetY:i*31%400,timeStamp:time}))
+    c.listeners.get('pointerleave')()
+    seconds(30)
+    fireflies().forEach((p,i) => {
+      assert.ok(Math.abs(p.x-before[i].x)<40,`x ${before[i].x} -> ${p.x}, dark ${dark}`)
+      if (dark) assert.ok(Math.abs(p.y-before[i].y)<40,`y ${before[i].y} -> ${p.y}`)
+      else assert.ok(p.y>-12 && p.y<=402,`y ${p.y} by day`)
+    })
+    c.scene.destroy()
+  }
+})
+
+test('fireflies rise as easily as they sink, while falling pieces keep falling', () => {
+  const swept = (dy,maxRise) => {
+    const f = {...flake(),v:13}
+    for (let i=0;i<20;i++) nudgeSnow(f,0,0,0,dy,3.8,maxRise)
+    return f.vy
+  }
+  assert.equal(swept(-60,Infinity),-swept(60,Infinity))
+  assert.equal(swept(-60),-0.75*13)
+})
+
+test('every animated season registers input and destruction frees all resources', t => {
   const {start,frames} = harness(t)
   for (const season of ['winter','spring','summer','autumn']) {
     for (const reduced of [true,false]) {
       const c = start(season,reduced)
-      assert.equal(c.listeners.has('pointermove'),season==='winter' && !reduced)
+      assert.equal(c.listeners.has('pointermove'),!reduced)
       assert.equal(frames.size,reduced ? 0 : 1)
       c.scene.destroy()
       assert.equal(c.listeners.size,0)

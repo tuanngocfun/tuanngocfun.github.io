@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync, statSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
+import sharp from 'sharp'
 
 const html = readFileSync('build/index.html','utf8')
 
@@ -23,6 +24,17 @@ test('all fragments, static resources and audio options resolve', () => {
     }
   }
   assert.ok(existsSync('build/.nojekyll'))
+})
+
+test('every recording has a moving version and a one-frame still', async () => {
+  const pages = async file => (await sharp('build/'+file).metadata()).pages || 1
+  const recordings = [...html.matchAll(/data-motion="([^"]+)"/g)].map(match => match[1])
+  assert.ok(recordings.length > 0)
+  for (const file of recordings) {
+    assert.ok(await pages(file) > 1,file)
+    assert.equal(await pages(file.replace('-motion','')),1)
+  }
+  for (const [,still] of html.matchAll(/src="(project-[^"]+)"/g)) assert.equal(await pages(still),1,still)
 })
 
 test('scripts and first-view image sizes stay bounded', () => {

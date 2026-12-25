@@ -135,6 +135,24 @@ try {
   if (['play','pause'].includes(preference)) motion.value = preference
 } catch { /* Keep automatic selection. */ }
 
+// Project recordings start as stills. Each follows the device's motion setting until its own button is used.
+for (const button of document.querySelectorAll('[data-motion]')) {
+  const image = button.parentElement.querySelector('img')
+  const still = image.src
+  let chosen = false
+  const play = moving => {
+    button.setAttribute('aria-pressed', String(moving))
+    image.src = moving ? button.dataset.motion : still
+  }
+  button.onclick = () => {
+    chosen = true
+    play(button.getAttribute('aria-pressed') === 'false')
+  }
+  reduced.addEventListener('change', () => { if (!chosen) play(!reduced.matches) })
+  if (!reduced.matches) play(true)
+  button.hidden = false
+}
+
 function updateMotionNote() {
   motion.disabled = choice.value === 'off'
   const note = select('#motion-note')

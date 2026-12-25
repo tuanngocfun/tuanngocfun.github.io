@@ -1,9 +1,9 @@
 import React from 'react'
 import { readFileSync, readdirSync } from 'node:fs'
 import {
-  Route, ShieldCheck, Dna, Boxes, ArrowUpRight, ArrowUp, Menu, X, Mail, BookOpen, BriefcaseBusiness, UserRound,
+  ArrowUpRight, ArrowUp, Menu, X, Mail, BookOpen, BriefcaseBusiness, UserRound,
   FolderOpen, GraduationCap, Layers, FileText, Sun, Moon, Music2, Leaf, ChevronDown,
-  SkipForward, SkipBack, Play
+  SkipForward, SkipBack, Play, Pause
 } from 'lucide-react'
 import { CHOICES } from './seasons/config.js'
 
@@ -93,6 +93,7 @@ function Settings() {
 
 function Introduction() {
   const role = experiences[0]
+  const upcoming = role.dateText.startsWith('From ') // not started yet, so say when
   return <>
     <div className="hero">
       <div className="landscape" aria-hidden="true">
@@ -103,7 +104,7 @@ function Introduction() {
       <div className="intro">
         <p className="eyebrow">{about.role}</p>
         <h1>{about.name}</h1>
-        <p className="role"><strong>{role.title}</strong><br/>{role.course}<br/>{role.subtitle}</p>
+        <p className="role"><strong>{role.title}{upcoming && ', from'+role.dateText.slice(4)}</strong><br/>{role.course}<br/>{role.subtitle}</p>
         <div className="actions">
           <a className="primary" href={about.resume}><FileText/>View résumé<ArrowUpRight/></a>
           <a href={contact('email')}><Mail/>Email me</a>
@@ -125,6 +126,7 @@ function Publications() {
         <h3><a href={'https://doi.org/'+p.doi}>{p.title} <ArrowUpRight/></a></h3>
         <div className="authors">{p.authors.map((name,i) =>
           <React.Fragment key={name}>{i > 0 && ', '}{name === author ? <strong>{name}</strong> : name}</React.Fragment>)}</div>
+        {p.preprint && <div className="more-links"><a href={p.preprint}>Free preprint<ArrowUpRight/></a></div>}
       </div>
     </article>)}
   </section>
@@ -145,18 +147,24 @@ function Timeline({ items }) {
 }
 
 function Project({ item, index }) {
-  const Diagram = {route:Route, security:ShieldCheck, dna:Dna, supply:Boxes}[item.illustration]
   const [summary,...notes] = item.bodyText.replaceAll('**','').split('\n').map(line => line.replace(/^- /,''))
   return <article className="project">
-     {Diagram ? <div className="diagram" aria-hidden="true"><Diagram/></div> : <a href={item.image} aria-label={'Open image for '+item.title}>
-      <img src={'project-'+index+'.webp'} width="480" height="270" alt="" loading="lazy"/>
-    </a>}
+    <figure>
+      <div className="preview">
+        <a href={item.image} aria-label={'Open '+(item.moving ? 'animation' : 'image')+' for '+item.title}>
+          <img src={'project-'+index+'.webp'} width="480" height="270" alt="" loading="lazy"/>
+        </a>
+        {item.moving && <button hidden data-motion={'project-'+index+'-motion.webp'} aria-pressed="false"
+          aria-label={'Play preview of '+item.title}><Play/><Pause/></button>}
+      </div>
+      {item.imageNote && <figcaption>{item.imageNote}</figcaption>}
+    </figure>
     <div><h3>{item.title}</h3><p>{summary}</p>
       <details><summary>Project details <ChevronDown/></summary>
         {notes.length > 0 && <ul>{notes.map(line => <li key={line}>{line}</li>)}</ul>}
         <small>{item.tags.join(' · ')}</small>
       </details>
-      <div className="project-links">{item.links.map(link => <a key={link.href} href={link.href}>{link.text}<ArrowUpRight/></a>)}</div>
+      <div className="more-links">{item.links.map(link => <a key={link.href} href={link.href}>{link.text}<ArrowUpRight/></a>)}</div>
     </div>
   </article>
 }
