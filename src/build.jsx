@@ -22,8 +22,8 @@ await sharp('public/'+about.imageSource).resize(256,256,{position:'south'}).webp
 await sharp('public/images/ninh-binh.webp').resize(800).webp().toFile(output+'landscape-small.webp')
 for (const [i,item] of projects.entries()) {
   if (!item.image) continue
-  await sharp('public/'+item.image).resize(480,270,{fit:'contain',background:'#eef1ed'})
-    .webp().toFile(output+'project-'+i+'.webp')
+  await sharp('public/'+item.image,{animated:true}).resize(480,270,{fit:'contain',background:'#eef1ed'})
+    .webp({quality:80,effort:5}).toFile(output+'project-'+i+'.webp')
 }
 await writeFile(output+'index.html', '<!doctype html>'+renderToStaticMarkup(<Page/>))
 await writeFile(output+'.nojekyll','')
