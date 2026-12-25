@@ -1,7 +1,7 @@
 import React from 'react'
 import { readFileSync, readdirSync } from 'node:fs'
 import {
-  Route, ShieldCheck, Dna, Boxes, ArrowUpRight, ArrowUp, Menu, X, Mail, BookOpen, BriefcaseBusiness, UserRound,
+  ArrowUpRight, ArrowUp, Menu, X, Mail, BookOpen, BriefcaseBusiness, UserRound,
   FolderOpen, GraduationCap, Layers, FileText, Sun, Moon, Music2, Leaf, ChevronDown,
   SkipForward, SkipBack, Play
 } from 'lucide-react'
@@ -146,12 +146,14 @@ function Timeline({ items }) {
 }
 
 function Project({ item, index }) {
-  const Diagram = {route:Route, security:ShieldCheck, dna:Dna, supply:Boxes}[item.illustration]
   const [summary,...notes] = item.bodyText.replaceAll('**','').split('\n').map(line => line.replace(/^- /,''))
   return <article className="project">
-     {Diagram ? <div className="diagram" aria-hidden="true"><Diagram/></div> : <a href={item.image} aria-label={'Open image for '+item.title}>
-      <img src={'project-'+index+'.webp'} width="480" height="270" alt="" loading="lazy"/>
-    </a>}
+    <figure>
+      <a href={item.image} aria-label={'Open image for '+item.title}>
+        <img src={'project-'+index+'.webp'} width="480" height="270" alt="" loading="lazy"/>
+      </a>
+      {item.imageNote && <figcaption>{item.imageNote}</figcaption>}
+    </figure>
     <div><h3>{item.title}</h3><p>{summary}</p>
       <details><summary>Project details <ChevronDown/></summary>
         {notes.length > 0 && <ul>{notes.map(line => <li key={line}>{line}</li>)}</ul>}
