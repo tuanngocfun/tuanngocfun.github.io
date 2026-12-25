@@ -6,12 +6,16 @@
       "bodyText": "- Trained a YOLOv8 detector to spot people in animated films. It reached 76.1% mAP@50 after preprocessing and augmentation.\n- Improved detection performance by **6% over baseline**\n- Thesis experiments reached **76.1% mAP@50** after preprocessing/augmentation\n- Cross-domain tests up to **89.3% mAP@50**\n- Tech: Python, PyTorch, YOLOv8, TensorFlow, scikit-learn, Streamlit, Real-ESRGAN, hash/cosine duplicate filtering, model-assisted labeling, transfer learning",
       "links": [
         {
-          "text": "Report",
+          "text": "Bachelor thesis",
           "href": "https://drive.google.com/file/d/1db2hP4xf0jy9J3wUoYV2Q6lw8DdYmcYK/view"
         },
         {
           "text": "Video",
           "href": "https://drive.google.com/file/d/11jKXQ967PMFYEzGckFY2jSM2SjV88Tl3/view?usp=sharing"
+        },
+        {
+          "text": "GitHub",
+          "href": "https://github.com/tuanngocfun/human-character-detection"
         }
       ],
       "tags": [
@@ -33,6 +37,14 @@
         {
           "text": "GitHub",
           "href": "https://github.com/tuanngocfun/agentic-os-harness"
+        },
+        {
+          "text": "Threat model",
+          "href": "https://github.com/tuanngocfun/agentic-os-harness/blob/main/.oss-scanner/threat_model.md"
+        },
+        {
+          "text": "Test runs",
+          "href": "https://github.com/tuanngocfun/agentic-os-harness/actions"
         }
       ],
       "tags": [
@@ -55,6 +67,10 @@
         {
           "text": "GitHub",
           "href": "https://github.com/tuanngocfun/vibe-coding-projects/tree/projects/arcade-trio"
+        },
+        {
+          "text": "Sound design",
+          "href": "https://github.com/tuanngocfun/vibe-coding-projects/blob/projects/arcade-trio/audio/README.md"
         }
       ],
       "tags": [
@@ -77,6 +93,10 @@
         {
           "text": "Write-up",
           "href": "https://github.com/tuanngocfun/vibe-coding-projects/blob/projects/comma-lab/writeup/README.md"
+        },
+        {
+          "text": "Experiment log",
+          "href": "https://github.com/tuanngocfun/vibe-coding-projects/blob/projects/comma-lab/docs/semantic.md"
         }
       ],
       "tags": [
@@ -90,7 +110,16 @@
     {
       "title": "Green Travel",
       "bodyText": "- Built a mobile app that identifies how people travel from sensor data, tracks emissions and rewards greener journeys.\n- Deployed a sensor-classification API with **97.83% accuracy** on collected test data and **93.48% accuracy** on Kaggle test data using NN/CNN variants\n- Tech: React Native, TypeScript, Firebase Cloud Functions, Firestore, PostgreSQL/Cloud SQL, FastAPI, Docker, REST APIs, Polygon Amoy, Solidity/Hardhat, wallet/reward contracts",
-      "links": [],
+      "links": [
+        {
+          "text": "Reward system on GitHub",
+          "href": "https://github.com/tuanngocfun/co2go"
+        },
+        {
+          "text": "Test contract",
+          "href": "https://amoy.polygonscan.com/address/0x95DdD90C8DA187D146518c2cf97F2b516F18e602"
+        }
+      ],
       "tags": [
         "React Native",
         "TypeScript",
@@ -150,6 +179,14 @@
         {
           "text": "GitHub",
           "href": "https://github.com/tuanngocfun/DNA_storage_locally_balance"
+        },
+        {
+          "text": "Original paper",
+          "href": "https://arxiv.org/abs/2201.12238"
+        },
+        {
+          "text": "Slides (PPTX)",
+          "href": "https://github.com/tuanngocfun/DNA_storage_locally_balance/blob/main/Coding%20Schemes%20for%20Locally%20Balanced%20Constraints%20(3).pptx"
         }
       ],
       "tags": [
@@ -174,6 +211,10 @@
         {
           "text": "Live",
           "href": "https://risen-gaming.onrender.com/"
+        },
+        {
+          "text": "Diagrams",
+          "href": "https://github.com/tuanngocfun/app-store-selling-code/tree/main/Diagram"
         }
       ],
       "tags": [
@@ -192,7 +233,7 @@
       "links": [
         {
           "text": "GitLab",
-          "href": "https://gitlab.com/tuanngocfun/blockchain-food-supply-chain"
+          "href": "https://gitlab.com/tuanngocfun/blockchain-food-supply-chain/-/tree/project-structure"
         }
       ],
       "tags": [
@@ -235,6 +276,10 @@
         {
           "text": "Video",
           "href": "https://drive.google.com/file/d/1EcsN4CnLS4F3t5eLFpbOkLNMvn31Fz6Y/view?usp=sharing"
+        },
+        {
+          "text": "GitHub",
+          "href": "https://github.com/tuanngocfun/Game-Of-Puzzle"
         }
       ],
       "tags": [

@@ -125,6 +125,7 @@ function Publications() {
         <h3><a href={'https://doi.org/'+p.doi}>{p.title} <ArrowUpRight/></a></h3>
         <div className="authors">{p.authors.map((name,i) =>
           <React.Fragment key={name}>{i > 0 && ', '}{name === author ? <strong>{name}</strong> : name}</React.Fragment>)}</div>
+        {p.preprint && <div className="more-links"><a href={p.preprint}>Free preprint<ArrowUpRight/></a></div>}
       </div>
     </article>)}
   </section>
@@ -156,7 +157,7 @@ function Project({ item, index }) {
         {notes.length > 0 && <ul>{notes.map(line => <li key={line}>{line}</li>)}</ul>}
         <small>{item.tags.join(' · ')}</small>
       </details>
-      <div className="project-links">{item.links.map(link => <a key={link.href} href={link.href}>{link.text}<ArrowUpRight/></a>)}</div>
+      <div className="more-links">{item.links.map(link => <a key={link.href} href={link.href}>{link.text}<ArrowUpRight/></a>)}</div>
     </div>
   </article>
 }
