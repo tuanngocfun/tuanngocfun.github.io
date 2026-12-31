@@ -10,6 +10,7 @@ import { CHOICES } from './seasons/config.js'
 const profile = key => JSON.parse(readFileSync('public/profile/' + key + '.json', 'utf8'))
 export const about = profile('about')
 export const { projects } = profile('projects')
+const featuredCount = 4
 const { experiences } = profile('experiences')
 const { social } = profile('social')
 const { collaboration, author, papers } = profile('publications')
@@ -192,9 +193,9 @@ export default function Page() {
         <Publications/>
         <section id="experience"><h2>Experience</h2><Timeline items={experiences}/></section>
         <section id="projects"><h2>Projects</h2>
-          <div className="grid">{projects.slice(0,3).map((item,i) => <Project key={item.title} item={item} index={i}/>)}</div>
-          <details className="more"><summary>More projects ({projects.length-3})<ChevronDown/></summary>
-            <div className="grid">{projects.slice(3).map((item,i) => <Project key={item.title} item={item} index={i+3}/>)}</div>
+          <div className="grid">{projects.slice(0,featuredCount).map((item,i) => <Project key={item.title} item={item} index={i}/>)}</div>
+          <details className="more"><summary>More projects ({projects.length-featuredCount})<ChevronDown/></summary>
+            <div className="grid">{projects.slice(featuredCount).map((item,i) => <Project key={item.title} item={item} index={i+featuredCount}/>)}</div>
           </details>
         </section>
         <section id="education"><h2>Education</h2><Timeline items={education}/>

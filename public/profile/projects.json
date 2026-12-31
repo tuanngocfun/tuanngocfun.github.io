@@ -82,6 +82,36 @@
       ]
     },
     {
+      "image": "images/projects/physcal-flow.webp",
+      "title": "PhysCal-Flow",
+      "bodyText": "- I built a 3D lab to explore motion hidden from a camera. Watch a die roll under a cup or see how a card blocks the view of a writing pen.\n- Compare the same roll in opaque and X-ray views, then replay it alongside 128 simulated trials with slightly different starting conditions.\n- Switch camera angles to see which parts of the stylus remain visible. The handwriting study uses simulated data. Hardware validation is still pending.",
+      "links": [
+        {
+          "text": "Live lab",
+          "href": "https://illustrious-respect-production-8d004de3.up.railway.app/"
+        },
+        {
+          "text": "GitHub",
+          "href": "https://github.com/tuanngocfun/VCPs/tree/projects/physcal-flow"
+        },
+        {
+          "text": "Benchmark",
+          "href": "https://github.com/tuanngocfun/VCPs/blob/projects/physcal-flow/lab/BENCHMARK.md"
+        },
+        {
+          "text": "Study report",
+          "href": "https://github.com/tuanngocfun/VCPs/blob/projects/physcal-flow/docs/DEC31_AUDIT.md"
+        }
+      ],
+      "tags": [
+        "JavaScript",
+        "Three.js",
+        "WebGL",
+        "cannon-es",
+        "Web Workers"
+      ]
+    },
+    {
       "image": "images/projects/comma-lab.webp",
       "title": "Comma Lab - Semantic Dashcam Compression",
       "bodyText": "- Built a video codec for the comma.ai compression challenge. It keeps what the scoring networks measure, the road’s layout and the car’s motion, instead of every pixel.\n- On the challenge’s one public clip, my best version scored **0.678** against 3.266 for my best HEVC setting. Lower is better\n- It packs the 37.5 MB clip into 193 KB. The HEVC version takes 1.23 MB. The decoded frames are made for the networks, not for people to watch\n- I measured these scores myself on an A100 GPU. They are not official, and the leading public entries score better\n- The write-up explains the method and its limits, and discloses that coding agents helped\n- Tech: Python, PyTorch, HEVC/FFmpeg, entropy coding, Slurm",
