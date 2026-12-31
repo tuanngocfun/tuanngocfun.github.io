@@ -232,7 +232,7 @@
       "image": "images/projects/dna-storage.png"
     },
     {
-      "image": "images/projects/app-selling-code.png",
+      "image": "images/projects/risen-gaming.gif",
       "title": "Risen Gaming",
       "bodyText": "- I built a PC game store in English and Vietnamese. Shoppers can browse 14 games, save favorites and try a demo checkout.\n- Search by title, filter by genre or price and compare screenshots in a keyboard-accessible gallery.\n- A guest cart carries over after sign-in. Demo orders put a receipt and sample codes in the library. No payments are taken or game licenses issued.\n- Administrators can search, sort and edit listings with a live preview.\n- A single Docker container on Railway serves the React storefront and Express API. The app supports SQLite and PostgreSQL.",
       "links": [
