@@ -232,17 +232,21 @@
       "image": "images/projects/dna-storage.png"
     },
     {
-      "image": "images/projects/app-selling-code.png",
-      "title": "App Selling Code Game",
-      "bodyText": "- Built website using NodeJS to sell code Game for client\n- Built SQL scripts to preprocess raw data and populate data in PostgreSQL database\n- Built CRUD operations on multiple components with PostgreSQL database\n- Integrated project with Docker and SSO from Facebook and Google API\n- Applied Agile methodologies with 6-week Sprint delivery",
+      "image": "images/projects/risen-gaming.gif",
+      "title": "Risen Gaming",
+      "bodyText": "- I built a PC game store in English and Vietnamese. Shoppers can browse 14 games, save favorites and try a demo checkout.\n- Search by title, filter by genre or price and compare screenshots in a keyboard-accessible gallery.\n- A guest cart carries over after sign-in. Demo orders put a receipt and sample codes in the library. No payments are taken or game licenses issued.\n- Administrators can search, sort and edit listings with a live preview.\n- A single Docker container on Railway serves the React storefront and Express API. The app supports SQLite and PostgreSQL.",
       "links": [
+        {
+          "text": "Live store",
+          "href": "https://app-store-selling-code-production.up.railway.app/"
+        },
         {
           "text": "GitHub",
           "href": "https://github.com/tuanngocfun/app-store-selling-code"
         },
         {
-          "text": "Live",
-          "href": "https://risen-gaming.onrender.com/"
+          "text": "Code map",
+          "href": "https://github.com/tuanngocfun/app-store-selling-code#code-map"
         },
         {
           "text": "Diagrams",
@@ -250,13 +254,14 @@
         }
       ],
       "tags": [
-        "JavaScript",
         "React",
-        "NodeJS",
+        "Vite",
+        "Node.js",
+        "Express",
+        "SQLite",
         "PostgreSQL",
         "Docker",
-        "MongoDB",
-        "SSO"
+        "Railway"
       ]
     },
     {
