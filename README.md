@@ -23,7 +23,7 @@ Edit the JSON files in [public/profile](public/profile). Each build renders them
 | [experiences.json](public/profile/experiences.json) | Teaching role, course, institution and past work. A date such as `From Jan 2027` also appears beside the role at the top of the page. Once the job starts, change it to `Jan 2027 – Present`. |
 | [social.json](public/profile/social.json) | Contact labels and URLs. Keep the email and Scholar keys for the quick links. |
 | [publications.json](public/profile/publications.json) | Papers in display order, author highlighting, DOI, optional preprint link, venue, pages and illustration |
-| [projects.json](public/profile/projects.json) | First three projects, expandable archive, links and tools. Every project needs an `image` relative to `public/`. Use `imageNote` to caption a diagram, a test setup or anything else a visitor could misread. |
+| [projects.json](public/profile/projects.json) | First four projects, expandable archive, links and tools. Every project needs an `image` relative to `public/`. Use `imageNote` to caption a diagram, a test setup or anything else a visitor could misread. |
 | [education.json](public/profile/education.json) and [skills.json](public/profile/skills.json) | Academic history and technical skills |
 
 Publication titles and author order follow [ORCID](https://orcid.org/0009-0002-8306-6269). The venue labels use the event years from [ICDAR 2026](https://dblp.dagstuhl.de/rec/conf/icdar/NguyenTNNLN26.html) and [ICDAR 2025 Workshops](https://dblp.org/rec/conf/icdar/NguyenNDMD25.html). The résumé button opens the existing Google Drive document. Updating the site does not edit that document.
